@@ -1,6 +1,6 @@
-# qia-lp
+# qubic-lp
 
-Site público do QiA: landing page de página única, com navegação por âncoras entre as seções. Site estático feito com Vite, Vue 3 e Tailwind, com a mesma identidade visual do app.
+Site público do Qubic: landing page de página única, com navegação por âncoras entre as seções. Site estático feito com Vite, Vue 3 e Tailwind, com a mesma identidade visual do app.
 
 ## Rodando
 
@@ -15,6 +15,6 @@ npm run dev
 ## Onde mexer
 
 - Textos: `src/i18n/pt-BR.json`.
-- Preços, créditos e custo de cada ação: `src/data/pricing.ts`. Espelha `config/billing.php` do QiA, então atualize os dois juntos.
+- Preços, créditos e custo de cada ação: `src/data/pricing.ts`. Espelha `config/billing.php` do Qubic, então atualize os dois juntos.
 - Destino dos botões de entrar e criar conta: `VITE_APP_URL`.
 - Identidade visual: `tailwind.config.ts` e `src/style.css` são cópias dos tokens do app.

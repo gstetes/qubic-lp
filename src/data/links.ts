@@ -1,6 +1,6 @@
 const appUrl = import.meta.env.VITE_APP_URL.replace(/\/$/, '');
 
-/** Destinos fora do site: o app do QiA. */
+/** Destinos fora do site: o app do Qubic. */
 export const APP_LINKS = {
     login: `${appUrl}/login`,
     register: `${appUrl}/register`,
@@ -19,4 +19,4 @@ export const formatCents = (cents: number) =>
 
 export const formatNumber = (value: number) => new Intl.NumberFormat('pt-BR').format(value);
 
-export const APP_NAME = 'QiA';
+export const APP_NAME = 'Qubic';

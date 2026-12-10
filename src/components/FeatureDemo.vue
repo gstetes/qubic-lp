@@ -6,7 +6,7 @@ import Badge from '@/components/Badge.vue';
 import { vReveal } from '@/directives/reveal';
 import { useTranslation } from '@/i18n';
 
-/** Card de exemplo com o resultado de cada etapa do QiA. Os dados são ilustrativos e fixos. */
+/** Card de exemplo com o resultado de cada etapa do Qubic. Os dados são ilustrativos e fixos. */
 type DemoTab = 'analysis' | 'review' | 'triage';
 
 const { t } = useTranslation();

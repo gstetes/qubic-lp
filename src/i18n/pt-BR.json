@@ -12,7 +12,7 @@
             "eyebrow": "QA com IA direto no seu repositório",
             "heading": "Cada pull request testado",
             "highlight": "antes de chegar em produção.",
-            "description": "O QiA lê o código do seu produto, escreve os testes que faltam e revisa cada PR rodando esses testes no seu GitHub. Você faz o merge sabendo que os fluxos que importam continuam funcionando.",
+            "description": "O Qubic lê o código do seu produto, escreve os testes que faltam e revisa cada PR rodando esses testes no seu GitHub. Você faz o merge sabendo que os fluxos que importam continuam funcionando.",
             "primary": "Começar com {credits} créditos grátis",
             "secondary": "Ver planos",
             "note": "Sem cartão de crédito. Instala no GitHub em minutos."
@@ -36,7 +36,7 @@
             }
         },
         "features": {
-            "heading": "O que o QiA faz por você",
+            "heading": "O que o Qubic faz por você",
             "description": "Um QA que entende o seu código, trabalha em cada PR e não cansa.",
             "items": {
                 "analysis": {
@@ -67,7 +67,7 @@
         },
         "demo": {
             "heading": "Veja na prática",
-            "description": "Exemplos do que o QiA entrega em cada etapa.",
+            "description": "Exemplos do que o Qubic entrega em cada etapa.",
             "tabsLabel": "Exemplos de funcionamento",
             "tabs": {
                 "analysis": "Análise do projeto",
@@ -91,7 +91,7 @@
             "review": {
                 "title": "feat: limite de usuários por plano",
                 "pr": "#482 · aberto por você",
-                "check": "QiA · Revisão de PR",
+                "check": "Qubic · Revisão de PR",
                 "checkStatus": "3 testes escritos · 2 passaram · 1 falhou",
                 "tests": {
                     "limit": "Bloqueia convite acima do limite do plano",
@@ -119,11 +119,11 @@
             "items": {
                 "install": {
                     "title": "Conecte o GitHub",
-                    "description": "Instale o app do QiA e escolha o repositório."
+                    "description": "Instale o app do Qubic e escolha o repositório."
                 },
                 "analyze": {
                     "title": "Deixe a IA analisar",
-                    "description": "O QiA entende o produto e propõe a suíte de testes base."
+                    "description": "O Qubic entende o produto e propõe a suíte de testes base."
                 },
                 "review": {
                     "title": "Abra PRs tranquilo",
@@ -136,7 +136,7 @@
         },
         "cta": {
             "heading": "Seu próximo deploy pode ser o mais tranquilo.",
-            "description": "Comece com {credits} créditos grátis e veja o QiA revisar a sua próxima PR.",
+            "description": "Comece com {credits} créditos grátis e veja o Qubic revisar a sua próxima PR.",
             "button": "Criar conta grátis"
         }
     },
@@ -148,11 +148,11 @@
         },
         "howItWorks": {
             "title": "Como funcionam os créditos",
-            "description": "Você paga pelo que o QiA entrega, não pelo tamanho do seu código. Cada ação tem um preço fixo em créditos.",
+            "description": "Você paga pelo que o Qubic entrega, não pelo tamanho do seu código. Cada ação tem um preço fixo em créditos.",
             "actions": {
                 "project_analysis": {
                     "title": "Análise do projeto",
-                    "description": "O QiA lê o código, entende o app e escreve a suíte de testes base. Cobrada a cada plano de testes gerado."
+                    "description": "O Qubic lê o código, entende o app e escreve a suíte de testes base. Cobrada a cada plano de testes gerado."
                 },
                 "pull_request_review": {
                     "title": "Revisão de pull request",

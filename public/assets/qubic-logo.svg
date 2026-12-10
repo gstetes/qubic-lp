@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Qubic">
+  <defs>
+    <linearGradient id="body" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7DE2D1"/>
+      <stop offset="0.5" stop-color="#4FBFAD"/>
+      <stop offset="1" stop-color="#136358"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="340" y1="340" x2="460" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1B7C6F"/>
+      <stop offset="1" stop-color="#0F4D44"/>
+    </linearGradient>
+    <linearGradient id="face" x1="152" y1="152" x2="360" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1B1D1D"/>
+      <stop offset="1" stop-color="#0B0D0D"/>
+    </linearGradient>
+    <filter id="shadow" x="40" y="40" width="432" height="432" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#05221E" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Q tail, tucked behind the cube -->
+  <path d="M356 356 L448 448" stroke="url(#tail)" stroke-width="64" stroke-linecap="round"/>
+
+  <!-- Cube body -->
+  <g filter="url(#shadow)">
+    <rect x="88" y="88" width="336" height="336" rx="88" fill="url(#body)"/>
+    <!-- top highlight -->
+    <path d="M176 96 H336 C384 96 416 128 416 176 V208 C376 132 312 104 224 112 C200 114 184 108 176 96 Z" fill="#B8F4EA" opacity="0.28"/>
+    <!-- inner face -->
+    <rect x="144" y="152" width="224" height="224" rx="64" fill="url(#face)"/>
+    <!-- eyes -->
+    <ellipse cx="216" cy="252" rx="16" ry="20" fill="#7DE2D1"/>
+    <ellipse cx="296" cy="252" rx="16" ry="20" fill="#7DE2D1"/>
+    <!-- smile -->
+    <path d="M228 306 Q256 326 284 306" stroke="#7DE2D1" stroke-width="12" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 /**
- * Planos e preço de cada ação. Espelham config/billing.php do QiA: ao reajustar lá, atualize aqui.
+ * Planos e preço de cada ação. Espelham config/billing.php do Qubic: ao reajustar lá, atualize aqui.
  * Valores em centavos; projects null = ilimitado.
  */
 export type PlanKey = 'starter' | 'pro' | 'scale';
