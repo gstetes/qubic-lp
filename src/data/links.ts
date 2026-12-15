@@ -1,10 +1,23 @@
-const appUrl = import.meta.env.VITE_APP_URL.replace(/\/$/, '');
+import { reactive } from 'vue';
+import { readUtm, withUtm } from '@/lib/utm';
 
-/** Destinos fora do site: o app do Qubic. */
-export const APP_LINKS = {
-    login: `${appUrl}/login`,
-    register: `${appUrl}/register`,
+export const APP_URL = import.meta.env.VITE_APP_URL.replace(/\/$/, '');
+
+const appPaths = {
+    login: `${APP_URL}/login`,
+    register: `${APP_URL}/register`,
 };
+
+/** Destinos fora do site: o app do Qubic. Reativo para receber os utm_* depois da hidratação. */
+export const APP_LINKS = reactive({ ...appPaths });
+
+/** Repassa os utm_* da URL da landing aos links do app. Chamar só no navegador, após montar a página. */
+export function carryUtmToAppLinks(search: string) {
+    const utm = readUtm(search);
+
+    APP_LINKS.login = withUtm(appPaths.login, utm);
+    APP_LINKS.register = withUtm(appPaths.register, utm);
+}
 
 /** Seções da página, navegadas por âncora. */
 export const SECTIONS = {

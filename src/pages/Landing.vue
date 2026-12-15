@@ -22,6 +22,7 @@ import { useTranslation } from '@/i18n';
 import MarketingLayout from '@/layouts/MarketingLayout.vue';
 import { APP_LINKS, SECTIONS } from '@/data/links';
 import { ACTION_COSTS as costs, TRIAL_CREDITS as trialCredits } from '@/data/pricing';
+import { trackCta } from '@/lib/tracking';
 
 const { t } = useTranslation();
 
@@ -78,12 +79,13 @@ const cardHoverClass =
                     </h1>
                     <p v-reveal="200" class="max-w-xl text-lg text-muted-foreground">{{ t('landing.hero.description') }}</p>
                     <div v-reveal="300" class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                        <a :href="APP_LINKS.register" :class="primaryClass">
+                        <a :href="APP_LINKS.register" :class="primaryClass" @click="trackCta('comecar_gratis')">
                             {{ t('landing.hero.primary', { credits: trialCredits }) }}
                             <ArrowRight class="size-5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
                         </a>
                         <a
                             :href="`#${SECTIONS.plans}`"
+                            @click="trackCta('ver_planos')"
                             class="inline-flex h-12 items-center justify-center rounded-xl border border-input bg-surface px-6 text-base font-bold transition duration-200 hover:-translate-y-0.5 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         >
                             {{ t('landing.hero.secondary') }}
@@ -240,7 +242,7 @@ const cardHoverClass =
                 <Mascot state="calm" size="md" class="relative" />
                 <h2 class="relative max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">{{ t('landing.cta.heading') }}</h2>
                 <p class="relative max-w-xl text-neutral-300">{{ t('landing.cta.description', { credits: trialCredits }) }}</p>
-                <a :href="APP_LINKS.register" :class="primaryClass" class="relative focus-visible:ring-offset-neutral-950">
+                <a :href="APP_LINKS.register" :class="primaryClass" class="relative focus-visible:ring-offset-neutral-950" @click="trackCta('comecar_gratis')">
                     {{ t('landing.cta.button') }}
                     <ArrowRight class="size-5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
                 </a>
