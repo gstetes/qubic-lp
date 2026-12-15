@@ -53,7 +53,7 @@
                 },
                 "monitoring": {
                     "title": "Monitoramento contínuo",
-                    "description": "A suíte acompanha o produto a cada mudança e os problemas ficam organizados em um só lugar."
+                    "description": "A suíte roda em intervalos que você escolhe (de 1 em 1 hora a uma vez por dia) e os problemas ficam organizados em um só lugar."
                 },
                 "repo": {
                     "title": "Tudo no seu repositório",
@@ -86,7 +86,7 @@
                 },
                 "critical": "Crítico",
                 "covered": "Coberto",
-                "footer": "Os testes vão para uma PR no seu repositório, prontos para rodar no GitHub Actions."
+                "footer": "Os testes ficam no Qubic e rodam no GitHub Actions do seu repositório."
             },
             "review": {
                 "title": "feat: limite de usuários por plano",
