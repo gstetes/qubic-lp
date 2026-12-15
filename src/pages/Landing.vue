@@ -66,18 +66,18 @@ const cardHoverClass =
 
             <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr]">
                 <div class="flex flex-col items-start gap-6">
-                    <p v-reveal class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-surface px-3 py-1 text-sm font-semibold text-primary-700">
+                    <p class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-surface px-3 py-1 text-sm font-semibold text-primary-700">
                         <Bug class="size-4" aria-hidden="true" />
                         {{ t('landing.hero.eyebrow') }}
                     </p>
-                    <h1 v-reveal="100" class="text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+                    <h1 class="text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
                         {{ t('landing.hero.heading') }}
                         <span class="animate-q-gradient bg-gradient-to-r from-primary-600 via-primary-400 to-primary-700 bg-[length:200%_auto] bg-clip-text text-transparent motion-reduce:animate-none">
                             {{ t('landing.hero.highlight') }}
                         </span>
                     </h1>
-                    <p v-reveal="200" class="max-w-xl text-lg text-muted-foreground">{{ t('landing.hero.description') }}</p>
-                    <div v-reveal="300" class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                    <p class="max-w-xl text-lg text-muted-foreground">{{ t('landing.hero.description') }}</p>
+                    <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                         <a :href="APP_LINKS.register" :class="primaryClass">
                             {{ t('landing.hero.primary', { credits: trialCredits }) }}
                             <ArrowRight class="size-5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
@@ -89,10 +89,10 @@ const cardHoverClass =
                             {{ t('landing.hero.secondary') }}
                         </a>
                     </div>
-                    <p v-reveal="400" class="text-sm text-muted-foreground">{{ t('landing.hero.note') }}</p>
+                    <p class="text-sm text-muted-foreground">{{ t('landing.hero.note') }}</p>
                 </div>
 
-                <div v-reveal="250" class="relative hidden justify-center lg:flex" aria-hidden="true">
+                <div class="relative hidden justify-center lg:flex" aria-hidden="true">
                     <div class="absolute inset-8 rounded-full bg-primary-200/50 blur-3xl motion-safe:animate-q-float" />
                     <div class="relative flex flex-col items-center gap-6 rounded-[28px] border border-border bg-surface p-10 shadow-card motion-safe:animate-q-bob">
                         <Mascot state="working" size="lg" />
@@ -100,7 +100,7 @@ const cardHoverClass =
                             <div class="h-full w-full bg-q-flow bg-q-flow motion-safe:animate-q-flow" />
                         </div>
                         <ul class="flex flex-col gap-2 text-sm font-semibold">
-                            <li v-for="(check, index) in heroChecks" :key="check" v-reveal="600 + index * 250" class="flex items-center gap-2">
+                            <li v-for="check in heroChecks" :key="check" class="flex items-center gap-2">
                                 <span class="size-2 rounded-full bg-success-700 motion-safe:animate-q-pulse" />
                                 {{ t(check) }}
                             </li>
