@@ -18,5 +18,6 @@ if (!template.includes(placeholder)) {
 
 const html = await render();
 
-await writeFile(indexPath, template.replace(placeholder, `<div id="app">${html}</div>`));
+// Função como substituto: evita que `$&`, `$1` etc. no HTML sejam interpretados como padrões.
+await writeFile(indexPath, template.replace(placeholder, () => `<div id="app">${html}</div>`));
 console.log(`Prerender: ${indexPath} (${html.length} caracteres de HTML).`);
