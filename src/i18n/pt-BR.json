@@ -213,6 +213,12 @@
             "included": "Análise, revisão de PRs, monitoramento e triagem com IA",
             "support": "Suporte prioritário"
         },
+        "pack": {
+            "title": "Créditos avulsos",
+            "description": "Para usar além do seu plano, quando precisar.",
+            "price": "{credits} créditos por {price}",
+            "validity": "Válidos por 12 meses."
+        },
         "payment": "Pagamento por Pix, boleto ou cartão, na fatura segura do Asaas."
     },
     "copyright": "© {year} {appName}"

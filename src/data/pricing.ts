@@ -32,4 +32,21 @@ export const ACTION_COSTS: Record<BillableAction, number> = {
     scenario_test: 5,
 };
 
+export interface CreditPack {
+    credits: number;
+    priceCents: number;
+    minCredits: number;
+    maxCredits: number;
+    validDays: number;
+}
+
+/** Créditos avulsos (`pack` em billing.php): um bloco de créditos por preço fixo. */
+export const CREDIT_PACK: CreditPack = {
+    credits: 50,
+    priceCents: 890,
+    minCredits: 50,
+    maxCredits: 10000,
+    validDays: 365,
+};
+
 export const yearlyCents = (plan: Plan) => plan.monthlyCents * YEARLY_PAID_MONTHS;
