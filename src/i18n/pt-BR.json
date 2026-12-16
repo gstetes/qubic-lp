@@ -185,11 +185,11 @@
         "items": {
             "where": {
                 "question": "Onde os testes rodam?",
-                "answer": "No GitHub Actions do seu próprio repositório, com o seu código. Nada de script injetado na sua aplicação."
+                "answer": "A execução dos testes acontece no GitHub Actions do seu repositório. A análise do código e a escrita dos testes acontecem no Qubic."
             },
             "noBalance": {
                 "question": "O que acontece quando o saldo acaba?",
-                "answer": "A revisão da PR termina como neutra, com o motivo no GitHub, e o merge não fica bloqueado. Você recebe um e-mail aos 80% e aos 100% de uso."
+                "answer": "A revisão da PR termina como neutra, com o motivo no GitHub, e o merge não fica bloqueado. Você recebe um e-mail quando os créditos chegam a 80% de uso e outro quando o saldo não paga mais nenhuma ação."
             },
             "merge": {
                 "question": "A IA pode bloquear o merge?",
