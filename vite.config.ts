@@ -5,9 +5,35 @@ import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 
 const SITE_URL_TOKEN = '__SITE_URL__';
+const SITE_URL_ERROR =
+    'VITE_SITE_URL inválida: informe só o domínio com http:// ou https://, sem caminho (ex.: https://www.exemplo.com.br).';
 
 /**
- * URL pública definitiva da landing (VITE_SITE_URL, sem barra final).
+ * Valida VITE_SITE_URL e devolve a origem (sem barra final). Vazia significa "não definida".
+ */
+function parseSiteUrl(value: string): string | undefined {
+    const trimmed = value.trim();
+    if (!trimmed) {
+        return undefined;
+    }
+
+    let url: URL;
+    try {
+        url = new URL(trimmed);
+    } catch {
+        throw new Error(SITE_URL_ERROR);
+    }
+
+    const isHttp = url.protocol === 'https:' || url.protocol === 'http:';
+    if (!isHttp || url.pathname !== '/' || url.search || url.hash) {
+        throw new Error(SITE_URL_ERROR);
+    }
+
+    return url.origin;
+}
+
+/**
+ * URL pública definitiva da landing (VITE_SITE_URL).
  * Sem ela, canonical, og:url, og:image e sitemap não são gerados, e o build segue normalmente.
  */
 function seo(siteUrl: string | undefined): Plugin {
@@ -17,7 +43,8 @@ function seo(siteUrl: string | undefined): Plugin {
     return {
         name: 'qubic-seo',
         configResolved(config) {
-            isBuild = config.command === 'build';
+            // O build SSR (prerender) não publica arquivos: só o build do cliente grava robots e sitemap.
+            isBuild = config.command === 'build' && !config.build.ssr;
             outDir = resolve(config.root, config.build.outDir);
         },
         transformIndexHtml(html) {
@@ -48,7 +75,7 @@ function seo(siteUrl: string | undefined): Plugin {
 
 // Site estático de página única: as seções são navegadas por âncoras.
 export default defineConfig(({ mode }) => {
-    const siteUrl = loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL?.replace(/\/$/, '') || undefined;
+    const siteUrl = parseSiteUrl(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? '');
 
     return {
         plugins: [vue(), seo(siteUrl)],
