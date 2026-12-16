@@ -1,3 +1,15 @@
+/*
+ * Plus Jakarta Sans (SIL OFL 1.1, ver public/fonts/OFL.txt), subconjunto latino com todos os pesos (400 a 800).
+ * Hospedada localmente: nenhuma requisição a domínio de fonte externo.
+ */
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-variable.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
