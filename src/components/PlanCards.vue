@@ -79,10 +79,6 @@ const planName = (key: PlanKey) => t(`pricing.names.${key}`);
                         <Check class="mt-0.5 size-4 shrink-0 text-primary-600" aria-hidden="true" />
                         <span>{{ t('pricing.features.included') }}</span>
                     </li>
-                    <li v-if="plan.projects === null" class="flex gap-2">
-                        <Check class="mt-0.5 size-4 shrink-0 text-primary-600" aria-hidden="true" />
-                        <span>{{ t('pricing.features.support') }}</span>
-                    </li>
                 </ul>
 
                 <a
