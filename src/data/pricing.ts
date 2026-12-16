@@ -1,6 +1,10 @@
 /**
  * Planos e preço de cada ação. Espelham config/billing.php do Qubic: ao reajustar lá, atualize aqui.
  * Valores em centavos; projects null = ilimitado.
+ *
+ * Exceção: `failure_triage` (2 créditos em config/billing.php) fica de fora. O app não oferece essa ação sozinha: a
+ * triagem só roda dentro da revisão de PR, que já está paga (BillableAction::offered() e a spec de cobrança por
+ * créditos). Se o app passar a vender a triagem avulsa, inclua a ação aqui e na tabela de custos.
  */
 export type PlanKey = 'starter' | 'pro' | 'scale';
 export type BillingCycle = 'monthly' | 'yearly';
