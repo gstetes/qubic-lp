@@ -179,6 +179,32 @@
             }
         }
     },
+    "faq": {
+        "heading": "Perguntas frequentes",
+        "description": "Respostas diretas sobre como o Qubic funciona no seu repositório.",
+        "items": {
+            "where": {
+                "question": "Onde os testes rodam?",
+                "answer": "No GitHub Actions do seu próprio repositório, com o seu código. Nada de script injetado na sua aplicação."
+            },
+            "noBalance": {
+                "question": "O que acontece quando o saldo acaba?",
+                "answer": "A revisão da PR termina como neutra, com o motivo no GitHub, e o merge não fica bloqueado. Você recebe um e-mail aos 80% e aos 100% de uso."
+            },
+            "merge": {
+                "question": "A IA pode bloquear o merge?",
+                "answer": "Sim. Quando a revisão encontra uma falha, o check da PR fica reprovado. Se a regra de proteção da sua branch exige esse check, o merge fica travado até a correção."
+            },
+            "cost": {
+                "question": "Quanto custa uma revisão de PR?",
+                "answer": "Cada revisão custa 20 créditos. Rodar de novo uma revisão também custa 20 créditos."
+            },
+            "refund": {
+                "question": "Os créditos voltam se a IA falhar?",
+                "answer": "Sim. Se a revisão terminar sem veredito, como neutra ou cancelada, os créditos são devolvidos automaticamente. Revisão que passou ou falhou é cobrada."
+            }
+        }
+    },
     "footer": {
         "tagline": "QA com IA para times de software."
     },

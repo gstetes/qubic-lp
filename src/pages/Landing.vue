@@ -2,6 +2,7 @@
 import {
     ArrowRight,
     Bug,
+    ChevronDown,
     Clock,
     Coins,
     FolderGit2,
@@ -46,6 +47,7 @@ const heroChecks = ['landing.demo.analysis.scenarios.signup', 'landing.demo.anal
 
 const actions = ['project_analysis', 'pull_request_review', 'scenario_test'] as const;
 const rules = ['refund', 'expiry', 'noBalance'] as const;
+const faqItems = ['where', 'noBalance', 'merge', 'cost', 'refund'] as const;
 
 /** Atraso entre itens de uma lista que entram juntos na tela. */
 const STAGGER = 90;
@@ -226,6 +228,29 @@ const cardHoverClass =
                     </li>
                 </ul>
             </div>
+        </section>
+
+        <section class="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
+            <div v-reveal class="mx-auto mb-10 flex max-w-2xl flex-col gap-3 text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{{ t('faq.heading') }}</h2>
+                <p class="text-lg text-muted-foreground">{{ t('faq.description') }}</p>
+            </div>
+            <ul class="flex flex-col gap-3">
+                <li v-for="(item, index) in faqItems" :key="item" v-reveal="index * STAGGER">
+                    <details class="group rounded-2xl border border-border bg-surface p-5 open:shadow-soft">
+                        <summary
+                            class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden"
+                        >
+                            {{ t(`faq.items.${item}.question`) }}
+                            <ChevronDown
+                                class="size-5 shrink-0 text-primary-700 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                                aria-hidden="true"
+                            />
+                        </summary>
+                        <p class="mt-3 text-sm text-muted-foreground">{{ t(`faq.items.${item}.answer`) }}</p>
+                    </details>
+                </li>
+            </ul>
         </section>
 
         <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
