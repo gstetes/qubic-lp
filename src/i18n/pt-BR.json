@@ -18,7 +18,7 @@
             "note": "Sem cartão de crédito. Instala no GitHub em minutos."
         },
         "pain": {
-            "heading": "A dor que todo time de produto conhece",
+            "heading": "Por que bugs chegam em produção mesmo com code review",
             "description": "Testar à mão não escala, escrever testes ninguém tem tempo, e o bug sempre aparece em produção, no pior momento.",
             "items": {
                 "regression": {
@@ -36,7 +36,7 @@
             }
         },
         "features": {
-            "heading": "O que o Qubic faz por você",
+            "heading": "O que o QA com IA do Qubic faz em cada pull request",
             "description": "Um QA que entende o seu código, trabalha em cada PR e não cansa.",
             "items": {
                 "analysis": {
@@ -66,7 +66,7 @@
             }
         },
         "demo": {
-            "heading": "Veja na prática",
+            "heading": "Veja uma revisão de pull request com testes e triagem de falha",
             "description": "Exemplos do que o Qubic entrega em cada etapa.",
             "tabsLabel": "Exemplos de funcionamento",
             "tabs": {
@@ -132,7 +132,7 @@
             }
         },
         "plans": {
-            "heading": "Planos simples, sem surpresa"
+            "heading": "Planos e preços do Qubic"
         },
         "cta": {
             "heading": "Seu próximo deploy pode ser o mais tranquilo.",
