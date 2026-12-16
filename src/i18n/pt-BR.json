@@ -36,7 +36,7 @@
             }
         },
         "features": {
-            "heading": "O que o QA com IA do Qubic faz em cada pull request",
+            "heading": "O que o QA com IA do Qubic faz no seu repositório",
             "description": "Um QA que entende o seu código, trabalha em cada PR e não cansa.",
             "items": {
                 "analysis": {
