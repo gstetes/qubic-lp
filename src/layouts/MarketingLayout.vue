@@ -70,10 +70,10 @@ const ctaClass =
             <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
                 <a href="#topo" class="group flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <img
-                        src="/assets/logo.webp"
+                        src="/assets/logo-64.png"
                         alt=""
-                        width="256"
-                        height="256"
+                        width="64"
+                        height="64"
                         class="size-8 transition-transform duration-300 group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
                     />
                     <span class="text-lg font-extrabold">{{ APP_NAME }}</span>
@@ -110,7 +110,7 @@ const ctaClass =
         <footer class="border-t border-border">
             <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <div class="flex items-center gap-2.5">
-                    <img src="/assets/logo.webp" alt="" width="256" height="256" class="size-6" />
+                    <img src="/assets/logo-64.png" alt="" width="64" height="64" class="size-6" />
                     <span>{{ t('footer.tagline') }}</span>
                 </div>
                 <p>{{ t('copyright', { year, appName: APP_NAME }) }}</p>

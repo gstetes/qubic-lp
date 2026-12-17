@@ -5,7 +5,7 @@ import Badge from '@/components/Badge.vue';
 import { useTranslation } from '@/i18n';
 import { APP_LINKS, formatCents as price, formatNumber as number } from '@/data/links';
 import { trackCta } from '@/lib/tracking';
-import { ACTION_COSTS as costs, PLANS as plans, POPULAR_PLAN as POPULAR, yearlyCents, type BillingCycle, type PlanKey } from '@/data/pricing';
+import { ACTION_COSTS as costs, CREDIT_PACK as pack, PLANS as plans, POPULAR_PLAN as POPULAR, yearlyCents, type BillingCycle, type PlanKey } from '@/data/pricing';
 
 /** Os planos lado a lado, levando ao cadastro no app. */
 const { t } = useTranslation();
@@ -80,10 +80,6 @@ const planName = (key: PlanKey) => t(`pricing.names.${key}`);
                         <Check class="mt-0.5 size-4 shrink-0 text-primary-600" aria-hidden="true" />
                         <span>{{ t('pricing.features.included') }}</span>
                     </li>
-                    <li v-if="plan.projects === null" class="flex gap-2">
-                        <Check class="mt-0.5 size-4 shrink-0 text-primary-600" aria-hidden="true" />
-                        <span>{{ t('pricing.features.support') }}</span>
-                    </li>
                 </ul>
 
                 <a
@@ -96,6 +92,17 @@ const planName = (key: PlanKey) => t(`pricing.names.${key}`);
                 </a>
             </li>
         </ul>
+
+        <div class="flex w-full flex-col gap-4 rounded-[20px] border border-border bg-surface p-6 text-left shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div class="flex flex-col gap-1">
+                <h3 class="text-xl font-extrabold tracking-tight">{{ t('pricing.pack.title') }}</h3>
+                <p class="text-sm text-muted-foreground">{{ t('pricing.pack.description') }}</p>
+                <p class="text-sm text-muted-foreground">{{ t('pricing.pack.validity') }}</p>
+            </div>
+            <p class="text-2xl font-extrabold tabular-nums tracking-tight">
+                {{ t('pricing.pack.price', { credits: number(pack.credits), price: price(pack.priceCents) }) }}
+            </p>
+        </div>
 
         <p class="text-sm text-muted-foreground">{{ t('pricing.payment') }}</p>
     </div>

@@ -1,6 +1,10 @@
 import { reactive } from 'vue';
 import { readUtm, withUtm } from '@/lib/utm';
 
+if (!import.meta.env.VITE_APP_URL) {
+    throw new Error('VITE_APP_URL não definida: configure a URL do app no ambiente de build (no Vercel: Settings > Environment Variables).');
+}
+
 export const APP_URL = import.meta.env.VITE_APP_URL.replace(/\/$/, '');
 
 const appPaths = {
