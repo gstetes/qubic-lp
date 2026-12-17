@@ -10,6 +10,9 @@ export const APP_LINKS = {
     register: `${appUrl}/register`,
 };
 
+/** Canal de suporte e de privacidade (LGPD). */
+export const SUPPORT_EMAIL = 'suporte@qubic.app.br';
+
 /** Seções da página, navegadas por âncora. */
 export const SECTIONS = {
     features: 'recursos',

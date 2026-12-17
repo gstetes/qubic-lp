@@ -206,7 +206,157 @@
         }
     },
     "footer": {
-        "tagline": "QA com IA para times de software."
+        "tagline": "QA com IA para times de software.",
+        "label": "Links do rodapé",
+        "terms": "Termos de Uso",
+        "privacy": "Política de Privacidade"
+    },
+    "legal": {
+        "terms": {
+            "title": "Termos de Uso",
+            "description": "Regras de uso do Qubic, o serviço de QA com IA para pull requests no GitHub.",
+            "intro": "Estes termos regulam o uso do Qubic. Ao criar uma conta ou conectar um repositório, você concorda com eles. Para saber como tratamos seus dados, leia também a Política de Privacidade.",
+            "sections": [
+                {
+                    "title": "1. Sobre o Qubic",
+                    "paragraphs": [
+                        "O Qubic é um serviço de QA com IA. Ele lê o código do seu produto, escreve e executa testes no seu repositório do GitHub e revisa pull requests com evidências e sugestões de correção."
+                    ]
+                },
+                {
+                    "title": "2. Conta e acesso",
+                    "paragraphs": [
+                        "Você é responsável pelas informações da sua conta e por tudo o que for feito com ela. Mantenha suas credenciais em sigilo e avise o suporte se perceber qualquer uso indevido."
+                    ]
+                },
+                {
+                    "title": "3. Repositórios e GitHub",
+                    "paragraphs": [
+                        "Para conectar um repositório, você instala o GitHub App do Qubic e autoriza as permissões solicitadas. Você precisa ter direito de analisar o código que conecta e manter o workflow do Qubic configurado no seu repositório.",
+                        "Os testes rodam no GitHub Actions do seu repositório, e cada rodada gasta minutos desse serviço, conforme o plano da sua conta no GitHub."
+                    ]
+                },
+                {
+                    "title": "4. Créditos, planos e cobrança",
+                    "paragraphs": [
+                        "O uso do Qubic é medido em créditos. Cada ação consome uma quantidade fixa de créditos, conforme a tabela vigente no app. Os planos, os valores e a validade dos créditos são os exibidos no app no momento da contratação.",
+                        "Os pagamentos são processados pela Asaas. Se uma revisão terminar sem veredito, como neutra ou cancelada, os créditos são devolvidos automaticamente. Revisões que passam ou falham são cobradas."
+                    ]
+                },
+                {
+                    "title": "5. Resultados da IA",
+                    "paragraphs": [
+                        "O Qubic usa modelos de inteligência artificial. Testes, vereditos e sugestões podem conter erros e não substituem a revisão humana. Confira os resultados antes de decidir o merge ou uma mudança em produção."
+                    ]
+                },
+                {
+                    "title": "6. Uso aceitável",
+                    "paragraphs": [
+                        "Não use o Qubic para analisar código sem direito de uso, para tentar acessar dados de outras contas, para contornar os limites de créditos ou para atacar sistemas de terceiros."
+                    ]
+                },
+                {
+                    "title": "7. Disponibilidade",
+                    "paragraphs": [
+                        "Trabalhamos para manter o serviço no ar, mas ele pode ficar indisponível por manutenção ou por falhas de serviços de terceiros, como o GitHub e os provedores de IA."
+                    ]
+                },
+                {
+                    "title": "8. Cancelamento e suspensão",
+                    "paragraphs": [
+                        "Você pode deixar de usar o Qubic a qualquer momento. Podemos suspender ou encerrar contas que descumpram estes termos, com aviso prévio sempre que isso for possível."
+                    ]
+                },
+                {
+                    "title": "9. Limitação de responsabilidade",
+                    "paragraphs": [
+                        "Na medida permitida pela lei, o Qubic não responde por prejuízos indiretos, como perda de receita ou de dados, decorrentes do uso do serviço. Nada aqui limita os direitos que a lei do consumidor garante."
+                    ]
+                },
+                {
+                    "title": "10. Alterações",
+                    "paragraphs": [
+                        "Podemos atualizar estes termos. Quando a mudança for relevante, avisaremos por e-mail ou no app antes de ela valer."
+                    ]
+                },
+                {
+                    "title": "11. Lei aplicável e contato",
+                    "paragraphs": [
+                        "Estes termos são regidos pelas leis brasileiras. Dúvidas podem ser enviadas para suporte@qubic.app.br."
+                    ]
+                }
+            ]
+        },
+        "privacy": {
+            "title": "Política de Privacidade",
+            "description": "Como o Qubic trata dados pessoais, conforme a Lei Geral de Proteção de Dados (LGPD).",
+            "intro": "Esta política explica quais dados pessoais o Qubic trata, para quê, com quem são compartilhados e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados (LGPD).",
+            "sections": [
+                {
+                    "title": "1. Quem trata seus dados",
+                    "paragraphs": [
+                        "Para os dados da sua conta, a empresa responsável pelo Qubic é a controladora. Para o conteúdo dos repositórios que você conecta, você é o controlador e o Qubic atua como operador, tratando esses dados apenas para prestar o serviço e conforme as suas instruções."
+                    ]
+                },
+                {
+                    "title": "2. Dados que tratamos",
+                    "paragraphs": [
+                        "Dados de conta: nome, e-mail e senha, esta última armazenada de forma protegida.",
+                        "Dados de integração: identificadores da sua conta do GitHub e dos repositórios que você autorizar.",
+                        "Dados de uso e cobrança: créditos consumidos, histórico de execuções e de cobranças. Os dados de pagamento são tratados pelo provedor de pagamentos."
+                    ]
+                },
+                {
+                    "title": "3. Conteúdo dos repositórios",
+                    "paragraphs": [
+                        "Para analisar o código e escrever os testes, o Qubic envia trechos do código e informações do repositório ao provedor de IA (Anthropic). Os resultados, como relatórios e evidências de testes, ficam disponíveis para você no app.",
+                        "As evidências de execução, como capturas de tela e rastros, são apagadas após 30 dias."
+                    ]
+                },
+                {
+                    "title": "4. Para que usamos",
+                    "paragraphs": [
+                        "Usamos os dados para prestar o serviço, cobrar pelos créditos, enviar avisos sobre o seu saldo, proteger a conta contra acessos indevidos e cumprir obrigações legais."
+                    ]
+                },
+                {
+                    "title": "5. Com quem compartilhamos",
+                    "paragraphs": [
+                        "Compartilhamos dados somente com os provedores necessários para o serviço: o GitHub, para a integração e a execução dos testes; a Asaas, para os pagamentos; a Anthropic, para a análise por IA; e provedores de e-mail, hospedagem e armazenamento. Não vendemos dados pessoais."
+                    ]
+                },
+                {
+                    "title": "6. Por quanto tempo guardamos",
+                    "paragraphs": [
+                        "Mantemos os dados da conta enquanto ela existir. Após a exclusão, apagamos ou anonimizamos os dados, salvo quando a lei exigir a guarda por mais tempo, como nos registros fiscais de cobrança."
+                    ]
+                },
+                {
+                    "title": "7. Segurança",
+                    "paragraphs": [
+                        "Adotamos medidas técnicas e organizacionais para proteger os dados, como controle de acesso e isolamento entre contas. Nenhum sistema está totalmente imune a incidentes. Se houver um incidente que possa causar risco relevante a você, avisaremos nos termos da lei."
+                    ]
+                },
+                {
+                    "title": "8. Seus direitos",
+                    "paragraphs": [
+                        "Você pode pedir a confirmação de que tratamos seus dados, o acesso a eles, a correção, a anonimização, a portabilidade, a eliminação, a informação sobre os compartilhamentos e a revogação do consentimento, quando ele for a base do tratamento. Para isso, escreva para suporte@qubic.app.br."
+                    ]
+                },
+                {
+                    "title": "9. Alterações",
+                    "paragraphs": [
+                        "Quando esta política mudar, publicaremos a versão nova nesta página e, se a mudança for relevante, avisaremos você."
+                    ]
+                },
+                {
+                    "title": "10. Encarregado e contato",
+                    "paragraphs": [
+                        "Para exercer seus direitos ou tirar dúvidas sobre privacidade, escreva para suporte@qubic.app.br."
+                    ]
+                }
+            ]
+        }
     },
     "pricing": {
         "description": "Todos os planos têm as mesmas funcionalidades. O que muda é a quantidade de créditos por mês e de projetos ativos.",
