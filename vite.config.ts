@@ -1,19 +1,95 @@
 import vue from '@vitejs/plugin-vue';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { TRIAL_CREDITS } from './src/data/pricing';
 
-// Site estático de página única: as seções são navegadas por âncoras.
-export default defineConfig({
-    plugins: [
-        vue(),
-        // title e description ficam no HTML estático: o valor vem de pricing.ts, não é digitado à mão.
-        {
-            name: 'qubic-trial-credits',
-            transformIndexHtml: (html) => html.replaceAll('__TRIAL_CREDITS__', String(TRIAL_CREDITS)),
+const SITE_URL_TOKEN = '__SITE_URL__';
+const SITE_URL_ERROR =
+    'VITE_SITE_URL inválida: informe só o domínio com http:// ou https://, sem caminho (ex.: https://www.exemplo.com.br).';
+
+/**
+ * Valida VITE_SITE_URL e devolve a origem (sem barra final). Vazia significa "não definida".
+ */
+function parseSiteUrl(value: string): string | undefined {
+    const trimmed = value.trim();
+    if (!trimmed) {
+        return undefined;
+    }
+
+    let url: URL;
+    try {
+        url = new URL(trimmed);
+    } catch {
+        throw new Error(SITE_URL_ERROR);
+    }
+
+    const isHttp = url.protocol === 'https:' || url.protocol === 'http:';
+    if (!isHttp || url.pathname !== '/' || url.search || url.hash) {
+        throw new Error(SITE_URL_ERROR);
+    }
+
+    return url.origin;
+}
+
+/**
+ * URL pública definitiva da landing (VITE_SITE_URL).
+ * Sem ela, canonical, og:url, og:image e sitemap não são gerados, e o build segue normalmente.
+ */
+function seo(siteUrl: string | undefined): Plugin {
+    let isBuild = false;
+    let outDir = '';
+
+    return {
+        name: 'qubic-seo',
+        configResolved(config) {
+            // O build SSR (prerender) não publica arquivos: só o build do cliente grava robots e sitemap.
+            isBuild = config.command === 'build' && !config.build.ssr;
+            outDir = resolve(config.root, config.build.outDir);
         },
-    ],
-    resolve: {
-        alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-    },
+        transformIndexHtml(html) {
+            if (siteUrl) {
+                return html.replaceAll(SITE_URL_TOKEN, siteUrl);
+            }
+
+            return html
+                .split('\n')
+                .filter((line) => !line.includes(SITE_URL_TOKEN))
+                .join('\n');
+        },
+        async closeBundle() {
+            if (!isBuild || !siteUrl) {
+                return;
+            }
+
+            const robots = await readFile(fileURLToPath(new URL('./public/robots.txt', import.meta.url)), 'utf8');
+
+            await writeFile(resolve(outDir, 'robots.txt'), `${robots.trimEnd()}\nSitemap: ${siteUrl}/sitemap.xml\n`);
+            await writeFile(
+                resolve(outDir, 'sitemap.xml'),
+                `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n    <url><loc>${siteUrl}/</loc></url>\n</urlset>\n`,
+            );
+        },
+    };
+}
+
+// Site estático de página única: as seções são navegadas por âncoras.
+export default defineConfig(({ mode }) => {
+    const siteUrl = parseSiteUrl(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? '');
+
+    return {
+        plugins: [
+            vue(),
+            seo(siteUrl),
+            // title e description ficam no HTML estático: o valor vem de pricing.ts, não é digitado à mão.
+            {
+                name: 'qubic-trial-credits',
+                transformIndexHtml: (html) => html.replaceAll('__TRIAL_CREDITS__', String(TRIAL_CREDITS)),
+            },
+        ],
+        resolve: {
+            alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+        },
+    };
 });
