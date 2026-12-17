@@ -170,11 +170,11 @@
                 },
                 "expiry": {
                     "title": "Os créditos do plano renovam todo mês.",
-                    "description": "Eles valem até o fim do mês e não acumulam. Os créditos avulsos valem por 12 meses."
+                    "description": "Eles valem até a próxima renovação e não acumulam. Os créditos avulsos valem por 12 meses."
                 },
                 "noBalance": {
                     "title": "Sem saldo, seu merge nunca fica bloqueado.",
-                    "description": "A revisão da PR termina como neutra, com o motivo no GitHub. Você recebe um e-mail aos 80% e aos 100% de uso."
+                    "description": "A revisão da PR termina como neutra, com o motivo no GitHub. Você recebe um e-mail ao usar 80% dos créditos e outro quando o saldo acaba."
                 }
             }
         }
@@ -210,8 +210,7 @@
             "project": "{count} projeto ativo",
             "projects": "{count} projetos ativos",
             "unlimitedProjects": "Projetos ilimitados",
-            "included": "Análise, revisão de PRs, monitoramento e triagem com IA",
-            "support": "Suporte prioritário"
+            "included": "Análise, revisão de PRs, monitoramento e triagem com IA"
         },
         "payment": "Pagamento por Pix, boleto ou cartão, na fatura segura do Asaas."
     },
