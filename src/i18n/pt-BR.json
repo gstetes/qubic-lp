@@ -313,7 +313,8 @@
                     "title": "3. Medição de visitas e cliques na landing",
                     "paragraphs": [
                         "Para entender quais canais trazem visitantes e como as ações da página de entrada são usadas, o site registra dois tipos de evento: uma visita por aba do navegador e o clique em uma das ações que levam ao app (Começar grátis, Criar conta, Ver planos e Entrar).",
-                        "Em cada evento, o navegador envia o tipo do evento, a ação clicada (no caso de clique) e a origem da visita, quando existir: utm_source, utm_medium e utm_campaign da URL, e o domínio do site que enviou você, somente quando for outro site. Esses dados não incluem nome, e-mail nem cookies.",
+                        "Em cada evento, o navegador envia o tipo do evento, a ação clicada (no caso de clique) e a origem da visita, quando existir: utm_source, utm_medium e utm_campaign da URL, e o domínio do site que enviou você, somente quando for outro site. O envio não inclui nome, e-mail, identificador de conta nem cookies.",
+                        "Os eventos são somados em contadores diários, por tipo, ação, origem e domínio de referência. Cada registro é um total do dia, e não um registro por pessoa. O endereço IP é usado apenas para limitar o número de envios e não é gravado junto com o evento. Os contadores não guardam user agent.",
                         "Nenhum evento é enviado se o seu navegador estiver com Do Not Track ou Global Privacy Control ativo.",
                         "A finalidade é medir a divulgação do serviço e o uso das ações da landing. A base legal proposta é o legítimo interesse, a ser validada na revisão jurídica."
                     ]
