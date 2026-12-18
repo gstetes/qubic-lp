@@ -310,50 +310,72 @@
                     ]
                 },
                 {
-                    "title": "3. Conteúdo dos repositórios",
+                    "title": "3. Medição de visitas e cliques na landing",
+                    "paragraphs": [
+                        "Para entender quais canais trazem visitantes e como as ações da página de entrada são usadas, o site registra dois tipos de evento: uma visita por aba do navegador e o clique em uma das ações que levam ao app (Começar grátis, Criar conta, Ver planos e Entrar).",
+                        "Em cada evento, o navegador envia o tipo do evento, a ação clicada (no caso de clique) e a origem da visita, quando existir: utm_source, utm_medium e utm_campaign da URL, e o domínio do site que enviou você, somente quando for outro site. O envio não inclui nome, e-mail, identificador de conta nem cookies.",
+                        "Os eventos são somados em contadores diários, por tipo, ação, origem e domínio de referência. Cada registro é um total do dia, e não um registro por pessoa. O endereço IP é usado apenas para limitar o número de envios e não é gravado junto com o evento. Os contadores não guardam user agent.",
+                        "Nenhum evento é enviado se o seu navegador estiver com Do Not Track ou Global Privacy Control ativo.",
+                        "A finalidade é medir a divulgação do serviço e o uso das ações da landing. A base legal proposta é o legítimo interesse, a ser validada na revisão jurídica."
+                    ]
+                },
+                {
+                    "title": "4. Conteúdo dos repositórios",
                     "paragraphs": [
                         "Para analisar o código e escrever os testes, o Qubic envia trechos do código e informações do repositório ao provedor de IA (Anthropic). Os resultados, como relatórios e evidências de testes, ficam disponíveis para você no app.",
                         "As evidências de execução, como capturas de tela e rastros, são apagadas após 30 dias."
                     ]
                 },
                 {
-                    "title": "4. Para que usamos",
+                    "title": "5. Para que usamos",
                     "paragraphs": [
                         "Usamos os dados para prestar o serviço, cobrar pelos créditos, enviar avisos sobre o seu saldo, proteger a conta contra acessos indevidos e cumprir obrigações legais."
                     ]
                 },
                 {
-                    "title": "5. Com quem compartilhamos",
+                    "title": "6. Com quem compartilhamos",
                     "paragraphs": [
-                        "Compartilhamos dados somente com os provedores necessários para o serviço: o GitHub, para a integração e a execução dos testes; a Asaas, para os pagamentos; a Anthropic, para a análise por IA; e provedores de e-mail, hospedagem e armazenamento. Não vendemos dados pessoais."
+                        "Compartilhamos dados somente com os provedores necessários para o serviço: o GitHub, para a integração e a execução dos testes; a Asaas, para os pagamentos; a Anthropic, para a análise por IA; o Resend, para o envio de e-mails transacionais, como avisos de saldo e de conta; a Vercel, que hospeda o site da landing; e demais provedores de infraestrutura necessários para o serviço. Não vendemos dados pessoais."
                     ]
                 },
                 {
-                    "title": "6. Por quanto tempo guardamos",
+                    "title": "7. Por quanto tempo guardamos",
                     "paragraphs": [
-                        "Mantemos os dados da conta enquanto ela existir. Após a exclusão, apagamos ou anonimizamos os dados, salvo quando a lei exigir a guarda por mais tempo, como nos registros fiscais de cobrança."
+                        "Os prazos abaixo são uma proposta, em validação jurídica.",
+                        "Mantemos os dados da conta enquanto ela estiver ativa. Após a exclusão da conta, removemos os dados em até 30 dias. Cópias de segurança (backups) são apagadas em até 90 dias.",
+                        "Dados de cobrança e registros fiscais são guardados por 5 anos, por obrigação legal.",
+                        "Registros de acesso à aplicação são guardados por 6 meses, conforme o art. 15 do Marco Civil da Internet.",
+                        "Evidências de execução seguem o prazo de 30 dias da seção 4."
                     ]
                 },
                 {
-                    "title": "7. Segurança",
+                    "title": "8. Cookies e armazenamento no navegador",
+                    "paragraphs": [
+                        "O site da landing não grava cookies.",
+                        "Para contar uma visita por aba, ele guarda uma marca no sessionStorage do navegador, que é apagada quando a aba é fechada. Essa marca não é enviada ao servidor.",
+                        "A política de cookies do app ainda está em análise e será publicada separadamente."
+                    ]
+                },
+                {
+                    "title": "9. Segurança",
                     "paragraphs": [
                         "Adotamos medidas técnicas e organizacionais para proteger os dados, como controle de acesso e isolamento entre contas. Nenhum sistema está totalmente imune a incidentes. Se houver um incidente que possa causar risco relevante a você, avisaremos nos termos da lei."
                     ]
                 },
                 {
-                    "title": "8. Seus direitos",
+                    "title": "10. Seus direitos",
                     "paragraphs": [
                         "Você pode pedir a confirmação de que tratamos seus dados, o acesso a eles, a correção, a anonimização, a portabilidade, a eliminação, a informação sobre os compartilhamentos e a revogação do consentimento, quando ele for a base do tratamento. Para isso, escreva para suporte@qubic.app.br."
                     ]
                 },
                 {
-                    "title": "9. Alterações",
+                    "title": "11. Alterações",
                     "paragraphs": [
                         "Quando esta política mudar, publicaremos a versão nova nesta página e, se a mudança for relevante, avisaremos você."
                     ]
                 },
                 {
-                    "title": "10. Encarregado e contato",
+                    "title": "12. Encarregado e contato",
                     "paragraphs": [
                         "O encarregado pelo tratamento de dados pessoais atende pelo e-mail suporte@qubic.app.br. Escreva para ele para exercer seus direitos ou tirar dúvidas sobre privacidade."
                     ]
