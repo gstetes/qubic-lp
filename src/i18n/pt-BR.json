@@ -215,6 +215,7 @@
         "terms": {
             "title": "Termos de Uso",
             "description": "Regras de uso do Qubic, o serviço de QA com IA para pull requests no GitHub.",
+            "notice": "Rascunho: estes textos ainda não passaram por revisão jurídica e podem mudar antes da publicação definitiva.",
             "intro": "Estes termos regulam o uso do Qubic. Ao criar uma conta ou conectar um repositório, você concorda com eles. Para saber como tratamos seus dados, leia também a Política de Privacidade.",
             "sections": [
                 {
@@ -282,7 +283,8 @@
                 {
                     "title": "11. Lei aplicável e contato",
                     "paragraphs": [
-                        "Estes termos são regidos pelas leis brasileiras. Dúvidas podem ser enviadas para suporte@qubic.app.br."
+                        "O Qubic é operado por STETES TECHNOLOGY ANALISE DE SISTEMAS LTDA, inscrita no CNPJ 59.432.736/0001-81, com sede na Av 64A, 1889, Vila Cristina, Rio Claro (SP).",
+                        "Estes termos são regidos pelas leis brasileiras. Dúvidas podem ser enviadas para suporte@qubic.app.br. Fica eleito o foro da Comarca de Rio Claro (SP), sem prejuízo do direito do consumidor de acionar o foro do seu domicílio."
                     ]
                 }
             ]
@@ -290,12 +292,13 @@
         "privacy": {
             "title": "Política de Privacidade",
             "description": "Como o Qubic trata dados pessoais, conforme a Lei Geral de Proteção de Dados (LGPD).",
+            "notice": "Rascunho: estes textos ainda não passaram por revisão jurídica e podem mudar antes da publicação definitiva.",
             "intro": "Esta política explica quais dados pessoais o Qubic trata, para quê, com quem são compartilhados e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados (LGPD).",
             "sections": [
                 {
                     "title": "1. Quem trata seus dados",
                     "paragraphs": [
-                        "Para os dados da sua conta, a empresa responsável pelo Qubic é a controladora. Para o conteúdo dos repositórios que você conecta, você é o controlador e o Qubic atua como operador, tratando esses dados apenas para prestar o serviço e conforme as suas instruções."
+                        "Para os dados da sua conta, a controladora é a STETES TECHNOLOGY ANALISE DE SISTEMAS LTDA (CNPJ 59.432.736/0001-81, sede em Rio Claro, SP). Para o conteúdo dos repositórios que você conecta, você é o controlador e o Qubic atua como operador, tratando esses dados apenas para prestar o serviço e conforme as suas instruções."
                     ]
                 },
                 {
@@ -352,7 +355,7 @@
                 {
                     "title": "10. Encarregado e contato",
                     "paragraphs": [
-                        "Para exercer seus direitos ou tirar dúvidas sobre privacidade, escreva para suporte@qubic.app.br."
+                        "O encarregado pelo tratamento de dados pessoais atende pelo e-mail suporte@qubic.app.br. Escreva para ele para exercer seus direitos ou tirar dúvidas sobre privacidade."
                     ]
                 }
             ]

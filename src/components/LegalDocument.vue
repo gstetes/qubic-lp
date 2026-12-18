@@ -1,8 +1,9 @@
 <script setup lang="ts">
-/** Documento legal em texto corrido: título, introdução e seções numeradas. */
+/** Documento legal em texto corrido: título, aviso opcional, introdução e seções numeradas. */
 defineProps<{
     doc: {
         title: string;
+        notice?: string;
         intro: string;
         sections: { title: string; paragraphs: string[] }[];
     };
@@ -12,6 +13,9 @@ defineProps<{
 <template>
     <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{{ doc.title }}</h1>
+        <p v-if="doc.notice" role="note" class="mt-4 rounded-xl border border-border bg-muted px-4 py-3 text-sm">
+            {{ doc.notice }}
+        </p>
         <p class="mt-4 text-lg text-muted-foreground">{{ doc.intro }}</p>
 
         <section v-for="section in doc.sections" :key="section.title" class="mt-10">
