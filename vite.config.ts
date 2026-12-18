@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { TRIAL_CREDITS } from './src/data/pricing';
 
 const SITE_URL_TOKEN = '__SITE_URL__';
 const SITE_URL_ERROR =
@@ -78,7 +79,15 @@ export default defineConfig(({ mode }) => {
     const siteUrl = parseSiteUrl(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? '');
 
     return {
-        plugins: [vue(), seo(siteUrl)],
+        plugins: [
+            vue(),
+            seo(siteUrl),
+            // title e description ficam no HTML estático: o valor vem de pricing.ts, não é digitado à mão.
+            {
+                name: 'qubic-trial-credits',
+                transformIndexHtml: (html) => html.replaceAll('__TRIAL_CREDITS__', String(TRIAL_CREDITS)),
+            },
+        ],
         resolve: {
             alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
         },
