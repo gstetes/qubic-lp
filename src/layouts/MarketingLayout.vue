@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { APP_LINKS, APP_NAME, SECTIONS } from '@/data/links';
+import { APP_LINKS, APP_NAME, SECTIONS, SUPPORT_EMAIL } from '@/data/links';
 import { useTranslation } from '@/i18n';
 import { trackCta } from '@/lib/tracking';
 
 /** Moldura da página: cabeçalho com âncoras para as seções, chamada para entrar, e o rodapé. */
 const { t } = useTranslation();
+/** Fora da home, as âncoras do cabeçalho apontam para a home (ex.: "/#planos"). */
+const { homeHref = '' } = defineProps<{ homeHref?: string }>();
 const year = new Date().getFullYear();
 
 const anchors = [
@@ -68,7 +70,7 @@ const ctaClass =
             class="sticky top-0 z-30 border-b transition-[background-color,box-shadow,border-color] duration-300 motion-reduce:transition-none"
         >
             <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-                <a href="#topo" class="group flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <a :href="`${homeHref}#topo`" class="group flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <img
                         src="/assets/logo-64.png"
                         alt=""
@@ -83,7 +85,7 @@ const ctaClass =
                     <a
                         v-for="anchor in anchors"
                         :key="anchor.id"
-                        :href="`#${anchor.id}`"
+                        :href="`${homeHref}#${anchor.id}`"
                         :aria-current="activeSection === anchor.id ? 'location' : undefined"
                         :class="[linkClass, activeSection === anchor.id ? 'text-primary-700' : 'text-muted-foreground']"
                     >
@@ -113,6 +115,11 @@ const ctaClass =
                     <img src="/assets/logo-64.png" alt="" width="64" height="64" class="size-6" />
                     <span>{{ t('footer.tagline') }}</span>
                 </div>
+                <nav :aria-label="t('footer.label')" class="flex flex-wrap gap-x-5 gap-y-2">
+                    <a href="/termos" :class="linkClass" class="text-muted-foreground">{{ t('footer.terms') }}</a>
+                    <a href="/privacidade" :class="linkClass" class="text-muted-foreground">{{ t('footer.privacy') }}</a>
+                    <a :href="`mailto:${SUPPORT_EMAIL}`" :class="linkClass" class="text-muted-foreground">{{ SUPPORT_EMAIL }}</a>
+                </nav>
                 <p>{{ t('copyright', { year, appName: APP_NAME }) }}</p>
             </div>
         </footer>

@@ -1,8 +1,12 @@
 import { renderToString } from 'vue/server-renderer';
 import { createPage } from './mount';
 import Landing from './pages/Landing.vue';
+import Privacy from './pages/Privacy.vue';
+import Terms from './pages/Terms.vue';
 
-/** Gera o HTML da página de página única no build (prerender). Roda só no Node, nunca no navegador. */
-export function render() {
-    return renderToString(createPage(Landing));
+const pages = { landing: Landing, terms: Terms, privacy: Privacy } as const;
+
+/** Gera o HTML de uma página no build (prerender). Roda só no Node, nunca no navegador. */
+export function render(name: keyof typeof pages) {
+    return renderToString(createPage(pages[name]));
 }

@@ -12,6 +12,9 @@ const appPaths = {
     register: `${APP_URL}/register`,
 };
 
+/** Canal de suporte e de privacidade (LGPD). */
+export const SUPPORT_EMAIL = 'suporte@qubic.app.br';
+
 /** Destinos fora do site: o app do Qubic. Reativo para receber os utm_* depois da hidratação. */
 export const APP_LINKS = reactive({ ...appPaths });
 
