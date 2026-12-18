@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { APP_LINKS, APP_NAME, SECTIONS, SUPPORT_EMAIL } from '@/data/links';
 import { useTranslation } from '@/i18n';
+import { trackCta } from '@/lib/tracking';
 
 /** Moldura da página: cabeçalho com âncoras para as seções, chamada para entrar, e o rodapé. */
 const { t } = useTranslation();
@@ -98,8 +99,8 @@ const ctaClass =
                 </nav>
 
                 <div class="flex items-center gap-1">
-                    <a :href="APP_LINKS.login" :class="linkClass" class="text-muted-foreground">{{ t('nav.login') }}</a>
-                    <a :href="APP_LINKS.register" :class="ctaClass">{{ t('nav.start') }}</a>
+                    <a :href="APP_LINKS.login" :class="linkClass" class="text-muted-foreground" @click="trackCta('entrar')">{{ t('nav.login') }}</a>
+                    <a :href="APP_LINKS.register" :class="ctaClass" @click="trackCta('comecar_gratis')">{{ t('nav.start') }}</a>
                 </div>
             </div>
         </header>

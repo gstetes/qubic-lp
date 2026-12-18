@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { TRIAL_CREDITS } from './src/data/pricing';
 
 const SITE_URL_TOKEN = '__SITE_URL__';
 /** Páginas públicas listadas no sitemap. Cada uma tem o seu HTML (ver `build.rollupOptions.input`). */
@@ -99,6 +100,11 @@ export default defineConfig(({ mode, isSsrBuild }) => {
         plugins: [
             vue(),
             seo(siteUrl),
+            // title e description ficam no HTML estático: o valor vem de pricing.ts, não é digitado à mão.
+            {
+                name: 'qubic-trial-credits',
+                transformIndexHtml: (html) => html.replaceAll('__TRIAL_CREDITS__', String(TRIAL_CREDITS)),
+            },
             {
                 name: 'qubic-faq-schema',
                 transformIndexHtml: (html) => html.replace('__FAQ_SCHEMA__', () => faqSchema),

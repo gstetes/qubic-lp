@@ -4,6 +4,7 @@ import { ref } from 'vue';
 import Badge from '@/components/Badge.vue';
 import { useTranslation } from '@/i18n';
 import { APP_LINKS, formatCents as price, formatNumber as number } from '@/data/links';
+import { trackCta } from '@/lib/tracking';
 import { ACTION_COSTS as costs, CREDIT_PACK as pack, PLANS as plans, POPULAR_PLAN as POPULAR, yearlyCents, type BillingCycle, type PlanKey } from '@/data/pricing';
 
 /** Os planos lado a lado, levando ao cadastro no app. */
@@ -83,6 +84,7 @@ const planName = (key: PlanKey) => t(`pricing.names.${key}`);
 
                 <a
                     :href="APP_LINKS.register"
+                    @click="trackCta('criar_conta')"
                     :class="plan.key === POPULAR ? 'bg-primary-600 text-white shadow-soft hover:bg-primary-700' : 'border border-input bg-surface hover:bg-muted'"
                     class="mt-auto inline-flex h-12 items-center justify-center rounded-xl px-5 text-base font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none"
                 >
