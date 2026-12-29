@@ -422,5 +422,11 @@
         },
         "payment": "Pagamento por Pix, boleto ou cartão, na fatura segura do Asaas."
     },
+    "comparison": {
+        "example": "Página de exemplo: conteúdo fictício para validar o modelo.",
+        "readAt": "Dados lidos em {date}.",
+        "faq": "Perguntas frequentes",
+        "sources": "Fontes"
+    },
     "copyright": "© {year} {appName}"
 }
