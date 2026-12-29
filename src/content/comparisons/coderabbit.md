@@ -18,7 +18,7 @@ Outro motivo é o modelo de cobrança. Segundo o [blog do CodeRabbit](https://ww
 | **Cursor Bugbot** | Revisão de PR com IA | Por uso desde a renovação posterior a 8 de junho de 2026, segundo o [blog do Cursor](https://cursor.com/blog/may-2026-bugbot-changes) (maio de 2026). Segundo o próprio blog, a execução média custa de US$ 1,00 a US$ 1,50. A página de preços não foi lida nesta releitura | Times que já usam o Cursor |
 | **GitHub Copilot** (revisão de código) | Já integrado ao GitHub | Planos por usuário/mês: Pro US$ 10, Pro+ US$ 39, Business US$ 19, Enterprise US$ 39; novo plano Max US$ 100 ([docs do GitHub](https://docs.github.com/en/copilot/get-started/plans), lida em 29/12/2026). Confirme se o seu plano inclui a revisão de código | Times que já pagam Copilot e querem menos ferramentas |
 | **Graphite** | Revisão de PR com IA + PRs empilhados | Hobby US$ 0 (só repositórios pessoais); Starter US$ 20 e Team US$ 40 por usuário/mês, com 20% de desconto no anual ([preços](https://graphite.com/pricing), lida em 29/12/2026) | Times que querem trocar o fluxo de PR inteiro, com PRs empilhados e fila de merge |
-| **Qubic QA** | Testes com IA em PR (execução) | Planos em reais: Starter R$ 149 (1.000 créditos, 1 projeto), Pro R$ 399 (3.500 créditos, 3 projetos), Scale R$ 999 (10.000 créditos, projetos ilimitados). Trial de 150 créditos sem cartão ([página inicial](/)) | Times com interface web no GitHub que querem prova de que o fluxo funciona |
+| **Qubic QA** | Testes com IA em PR (execução) + comentários sobre o diff (até 5 achados) | Planos em reais: Starter R$ 149 (1.000 créditos, 1 projeto), Pro R$ 399 (3.500 créditos, 3 projetos), Scale R$ 999 (10.000 créditos, projetos ilimitados). Trial de 150 créditos sem cartão ([página inicial](/)) | Times com interface web no GitHub que querem prova de que o fluxo funciona |
 
 ## O que muda entre ler o código e rodar o fluxo
 
@@ -26,7 +26,7 @@ A maioria das opções acima trabalha lendo o diff da pull request e comentando.
 
 Ler o diff pega erros de lógica, estilo e alguns riscos de segurança. O que a leitura não mostra é o comportamento em tela: um componente que guarda um valor antigo, um botão que some em tela pequena, um fluxo que quebra depois de duas ações. Esses erros só aparecem quando alguém, ou alguma coisa, executa o fluxo.
 
-O Qubic QA faz as duas coisas, com ênfase em rodar o fluxo. Para cada PR, ele:
+O Qubic QA faz as duas coisas, com ênfase em rodar o fluxo. Por padrão, em cada PR, ele:
 
 - lê o diff e comenta: até 5 achados por PR (bugs, segurança, convenção), em comentários na linha, sem bloquear o merge. A leitura é mais enxuta que a de uma ferramenta dedicada e fica ligada por padrão (dá para desligar nas configurações do projeto);
 - quando há mudança visível, cria cenários de teste para o que mudou na interface, reaproveitando cenários existentes que a mudança pode quebrar;
@@ -62,7 +62,7 @@ Conta feita pelo preço do plano dividido pelas revisões possíveis, em reais, 
 
 Para você decidir com informação completa:
 
-- **Testes só para mudanças que aparecem na interface.** Uma PR sem tela termina neutra quanto a testes, mas ainda recebe comentários sobre o código.
+- **Testes só para mudanças que aparecem na interface.** Uma PR sem tela termina neutra quanto a testes, mas pode receber comentários sobre o código (até 5), quando a revisão do diff está ligada e acha algo.
 - **Só GitHub e só web (Playwright).** Não atende GitLab, Bitbucket nem aplicativos móveis nativos.
 - **Não publicamos benchmark de precisão.** Não temos número público de acerto de testes ou de revisão para mostrar. Quem diz o contrário sem metodologia aberta deve ser tratado com cautela, inclusive nós.
 - **Resultado neutro não é aprovação.** Quando o runner falha, a PR é de fork, não há saldo de créditos ou não há nada para testar, o check termina neutro. Sem créditos, a revisão termina neutra, com o aviso "sem créditos", sem bloquear o merge e sem consumir créditos. Ao cancelar o plano, os créditos que você já tem continuam valendo até vencer.

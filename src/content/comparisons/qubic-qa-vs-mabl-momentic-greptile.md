@@ -6,7 +6,7 @@
 
 | | Qubic QA | mabl | Momentic | Greptile |
 |---|---|---|---|---|
-| **O que faz** | Cria e roda testes em PRs com mudança visível; publica check na PR; triagem de falhas por IA | Testes com IA para web, mobile e API; acessibilidade e performance no mesmo pool | Testes end-to-end com IA | Revisão de PR com IA, com contexto de vários repositórios |
+| **O que faz** | Cria e roda testes em PRs com mudança visível; publica check na PR; triagem de falhas por IA + comentários sobre o diff (até 5 achados) | Testes com IA para web, mobile e API; acessibilidade e performance no mesmo pool | Testes end-to-end com IA | Revisão de PR com IA, com contexto de vários repositórios |
 | **Como cobra** | Planos mensais em reais; consumo em créditos (revisão de PR = 20) | Sem preço de tabela, "Request a quote", pool anual de créditos | Free: US$ 50 de uso/mês. Scale: US$ 500/mês. Uso por passo (US$ 0,0125; com IA US$ 0,025) | Pro: US$ 1 por crédito, devs ilimitados; Core: US$ 100/mês (1 dev); revisão base = 1 crédito |
 | **Teste grátis** | 150 créditos, sem cartão, 12 meses | Trial de 14 dias sem cartão | Plano Free | 100 créditos grátis por 2 semanas |
 | **Onde roda** | GitHub Actions do seu repositório (Playwright) | Nuvem do fornecedor; execuções locais e em CI | Nuvem do fornecedor; acesso por MCP | Lê o código; não executa o app |
@@ -17,7 +17,7 @@
 
 ## Qubic QA vs mabl
 
-O mabl é uma plataforma de teste automatizado madura, com cobertura de web, mobile e API. Não publica preço de tabela e vende por orçamento. Quem já usou a plataforma costuma citar preço e dependência da ferramenta; vale perguntar ao fornecedor como está hoje a oferta para o seu caso.
+O mabl é uma plataforma de teste automatizado com cobertura de web, mobile e API. Não publica preço de tabela e vende por orçamento. Vale perguntar ao fornecedor como está hoje a oferta para o seu caso.
 
 - **Escolha o mabl se** você tem pessoas de QA que vão operar a plataforma, precisa de mobile e API no mesmo lugar e aceita comprar por orçamento.
 - **Escolha o Qubic QA se** você não tem QA dedicado, usa GitHub, quer contratar sozinho em reais e testar em PRs com mudança na interface.
@@ -41,7 +41,7 @@ Aqui a comparação é entre categorias. O Greptile lê o código e comenta; o Q
 
 ## Limites do Qubic QA
 
-- Testes só para mudanças que aparecem na interface; PR sem tela termina neutra quanto a testes, mas o código ainda é lido (até 5 achados).
+- Testes só para mudanças que aparecem na interface; PR sem tela termina neutra quanto a testes, mas pode receber comentários sobre o código (até 5), quando a revisão do diff está ligada e acha algo.
 - Só GitHub e só web (Playwright).
 - Sem benchmark público de precisão.
 - Certificações como SOC 2: não constam nos materiais consultados; confirme antes de contratar se for requisito.

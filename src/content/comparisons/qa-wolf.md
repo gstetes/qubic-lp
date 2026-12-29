@@ -29,12 +29,12 @@ Ferramentas que ficaram de fora de propósito:
 
 1. **Quem mantém os testes?** QA Wolf e Bug0 vendem serviço com pessoas por trás. Autify, Momentic, mabl e Reflect são plataformas que o seu time opera. O Qubic QA cria e atualiza cenários por IA a cada PR, mas o time precisa revisar os resultados.
 2. **O que conta como uma unidade de cobrança?** Minutos de execução (QA Wolf), passos (Momentic), créditos por modelo de IA (Autify) ou por revisão de PR (Qubic: 20 créditos). Faça a conta com uma semana típica de PRs do seu time.
-3. **Os testes ficam com você?** QA Wolf e Autify citam exportação em Playwright ou outros formatos; no Qubic, os testes rodam com Playwright no GitHub Actions do seu repositório. Pergunte a cada fornecedor o que acontece com os testes se você cancelar.
+3. **Os testes ficam com você?** QA Wolf e Autify citam exportação em Playwright ou outros formatos; no Qubic, os specs ficam guardados no Qubic e são executados no GitHub Actions do seu repositório. Pergunte a cada fornecedor o que acontece com os testes se você cancelar.
 4. **Qual o plano B quando o saldo acaba?** Momentic pausa as execuções. No Qubic, a revisão termina neutra e a mensagem no GitHub explica o motivo.
 
 ## Como o Qubic QA funciona e quanto custa
 
-O Qubic QA se conecta ao repositório pelo app do GitHub. A cada PR, ele comenta o diff (até 5 achados, sem bloquear o merge) e, havendo mudança na interface, cria cenários de teste, roda com Playwright no GitHub Actions do próprio repositório e publica um check chamado "Qubic · nome-do-projeto" com o resultado. Faz a triagem das falhas (bug do app, defeito do teste, ambiente ou inconclusivo).
+O Qubic QA se conecta ao repositório pelo app do GitHub. Por padrão, a cada PR, ele comenta o diff (até 5 achados, sem bloquear o merge) e, havendo mudança na interface, cria cenários de teste, roda com Playwright no GitHub Actions do próprio repositório e publica um check chamado "Qubic · nome-do-projeto" com o resultado. Faz a triagem das falhas (bug do app, defeito do teste, ambiente ou inconclusivo).
 
 Consumo de créditos: análise de projeto 100, revisão de PR 20, cenário de teste 5. Com o plano Starter (1.000 créditos por mês), isso equivale a até 50 revisões de PR, se todo o saldo fosse usado em revisões. Os créditos do plano renovam e não acumulam; pacotes avulsos custam R$ 8,90 por 50 créditos e valem 12 meses.
 

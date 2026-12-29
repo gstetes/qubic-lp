@@ -95,6 +95,7 @@ function seo(siteUrl: string | undefined): Plugin {
 const markdownHtml = (): Plugin => ({
     name: 'qubic-markdown-html',
     enforce: 'pre',
+    // Conteúdo confiável do repositório: o marked não sanitiza HTML cru, então o v-html só aceita .md revisado.
     load(id) {
         if (!id.endsWith('.md')) {
             return null;
