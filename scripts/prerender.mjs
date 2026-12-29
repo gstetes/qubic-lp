@@ -13,6 +13,13 @@ const pages = [
     { file: 'privacidade/index.html', name: 'privacy' },
     { file: 'precos/index.html', name: 'pricing' },
     { file: 'comparar/exemplo/index.html', name: 'comparison', props: { slug: 'exemplo' } },
+    { file: 'alternativas/coderabbit/index.html', name: 'comparison', props: { slug: 'coderabbit' } },
+    { file: 'alternativas/qa-wolf/index.html', name: 'comparison', props: { slug: 'qa-wolf' } },
+    {
+        file: 'comparar/qubic-qa-vs-mabl-momentic-greptile/index.html',
+        name: 'comparison',
+        props: { slug: 'qubic-qa-vs-mabl-momentic-greptile' },
+    },
 ];
 
 const { render } = await import(pathToFileURL(`${root}node_modules/.prerender/entry-server.js`).href);

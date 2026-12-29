@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
+import { marked } from 'marked';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { buildLlmsTxt, type LlmsMessages } from './src/data/llms';
 import { TRIAL_CREDITS } from './src/data/pricing';
@@ -10,7 +11,15 @@ import { buildStructuredData, type StructuredDataMessages } from './src/data/str
 
 const SITE_URL_TOKEN = '__SITE_URL__';
 /** Páginas públicas listadas no sitemap. Cada uma tem o seu HTML (ver `build.rollupOptions.input`). */
-const PUBLIC_PATHS = ['/', '/precos', '/termos', '/privacidade'];
+const PUBLIC_PATHS = [
+    '/',
+    '/precos',
+    '/termos',
+    '/privacidade',
+    '/alternativas/coderabbit',
+    '/alternativas/qa-wolf',
+    '/comparar/qubic-qa-vs-mabl-momentic-greptile',
+];
 const SITE_URL_ERROR =
     'VITE_SITE_URL inválida: informe só o domínio com http:// ou https://, sem caminho (ex.: https://www.exemplo.com.br).';
 
@@ -86,6 +95,29 @@ function seo(siteUrl: string | undefined): Plugin {
     };
 }
 
+/**
+ * Markdown de conteúdo (`src/content`) vira HTML no build: o cliente não carrega o parser.
+ * O conteúdo é do próprio repositório, sem entrada de usuário, então não há sanitização em tempo de execução.
+ */
+const markdownHtml = (): Plugin => ({
+    name: 'qubic-markdown-html',
+    enforce: 'pre',
+    // Conteúdo confiável do repositório: o marked não sanitiza HTML cru, então o v-html só aceita .md revisado.
+    load(id) {
+        if (!id.endsWith('.md')) {
+            return null;
+        }
+
+        const html = marked
+            .parse(readFileSync(id, 'utf8'), { async: false })
+            .replaceAll('<a href="http', '<a rel="noopener noreferrer" href="http')
+            .replaceAll('<table>', '<div class="table-wrap"><table>')
+            .replaceAll('</table>', '</table></div>');
+
+        return `export default ${JSON.stringify(html)};`;
+    },
+});
+
 const readMessages = (): StructuredDataMessages =>
     JSON.parse(readFileSync(fileURLToPath(new URL('./src/i18n/pt-BR.json', import.meta.url)), 'utf-8'));
 
@@ -95,6 +127,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
     return {
         plugins: [
             vue(),
+            markdownHtml(),
             seo(siteUrl),
             // title e description ficam no HTML estático: o valor vem de pricing.ts, não é digitado à mão.
             {
@@ -119,6 +152,9 @@ export default defineConfig(({ mode, isSsrBuild }) => {
                           privacy: fileURLToPath(new URL('./privacidade/index.html', import.meta.url)),
                           pricing: fileURLToPath(new URL('./precos/index.html', import.meta.url)),
                           comparisonExample: fileURLToPath(new URL('./comparar/exemplo/index.html', import.meta.url)),
+                          comparisonCoderabbit: fileURLToPath(new URL('./alternativas/coderabbit/index.html', import.meta.url)),
+                          comparisonQaWolf: fileURLToPath(new URL('./alternativas/qa-wolf/index.html', import.meta.url)),
+                          comparisonQubicQa: fileURLToPath(new URL('./comparar/qubic-qa-vs-mabl-momentic-greptile/index.html', import.meta.url)),
                       },
             },
         },
