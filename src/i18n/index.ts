@@ -12,6 +12,9 @@ export type TranslationKey = Paths<MessageSchema>;
 
 export const LOCALE = 'pt-BR';
 
+/** Chaves das perguntas da FAQ, na ordem do arquivo. A página e o JSON-LD leem a mesma lista. */
+export const faqItemKeys = Object.keys(ptBR.faq.items) as (keyof typeof ptBR.faq.items)[];
+
 export const i18n = createI18n<[MessageSchema], typeof LOCALE, false>({
     legacy: false,
     locale: LOCALE,

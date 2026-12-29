@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { TRIAL_CREDITS } from './src/data/pricing';
-import { buildStructuredData } from './src/data/structured-data';
+import { buildStructuredData, type StructuredDataMessages } from './src/data/structured-data';
 
 const SITE_URL_TOKEN = '__SITE_URL__';
 /** Páginas públicas listadas no sitemap. Cada uma tem o seu HTML (ver `build.rollupOptions.input`). */
@@ -80,14 +80,12 @@ function seo(siteUrl: string | undefined): Plugin {
     };
 }
 
-const messages = JSON.parse(readFileSync(fileURLToPath(new URL('./src/i18n/pt-BR.json', import.meta.url)), 'utf-8'));
+const readMessages = (): StructuredDataMessages =>
+    JSON.parse(readFileSync(fileURLToPath(new URL('./src/i18n/pt-BR.json', import.meta.url)), 'utf-8'));
 
 // Site estático de página única: as seções são navegadas por âncoras.
 export default defineConfig(({ mode, isSsrBuild }) => {
     const siteUrl = parseSiteUrl(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? '');
-    // JSON-LD gerado de pricing.ts e pt-BR.json: o HTML estático e a página usam as mesmas fontes.
-    const structuredData = buildStructuredData(messages, siteUrl);
-
     return {
         plugins: [
             vue(),
@@ -98,8 +96,10 @@ export default defineConfig(({ mode, isSsrBuild }) => {
                 transformIndexHtml: (html) => html.replaceAll('__TRIAL_CREDITS__', String(TRIAL_CREDITS)),
             },
             {
+                // JSON-LD gerado de pricing.ts e pt-BR.json, lido a cada HTML: no dev, basta recarregar a página.
                 name: 'qubic-structured-data',
-                transformIndexHtml: (html) => html.replace('__STRUCTURED_DATA__', () => structuredData),
+                transformIndexHtml: (html) =>
+                    html.replace('__STRUCTURED_DATA__', () => buildStructuredData(readMessages(), siteUrl)),
             },
         ],
         build: {

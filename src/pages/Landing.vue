@@ -19,7 +19,7 @@ import Mascot from '@/components/Mascot.vue';
 import FeatureDemo from '@/components/FeatureDemo.vue';
 import PlanCards from '@/components/PlanCards.vue';
 import { vReveal } from '@/directives/reveal';
-import { useTranslation } from '@/i18n';
+import { faqItemKeys, useTranslation } from '@/i18n';
 import MarketingLayout from '@/layouts/MarketingLayout.vue';
 import { APP_LINKS, SECTIONS } from '@/data/links';
 import { ACTION_COSTS as costs, TRIAL_CREDITS as trialCredits } from '@/data/pricing';
@@ -48,7 +48,6 @@ const heroChecks = ['landing.demo.analysis.scenarios.signup', 'landing.demo.anal
 
 const actions = ['project_analysis', 'pull_request_review', 'scenario_test'] as const;
 const rules = ['refund', 'expiry', 'noBalance'] as const;
-const faqItems = ['where', 'noBalance', 'merge', 'cost', 'refund'] as const;
 
 /** Atraso entre itens de uma lista que entram juntos na tela. */
 const STAGGER = 90;
@@ -239,7 +238,7 @@ const cardHoverClass =
                 <p class="text-lg text-muted-foreground">{{ t('faq.description') }}</p>
             </div>
             <ul class="flex flex-col gap-3">
-                <li v-for="(item, index) in faqItems" :key="item" v-reveal="index * STAGGER">
+                <li v-for="(item, index) in faqItemKeys" :key="item" v-reveal="index * STAGGER">
                     <details class="group rounded-2xl border border-border bg-surface p-5 open:shadow-soft">
                         <summary
                             class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden"
@@ -250,7 +249,7 @@ const cardHoverClass =
                                 aria-hidden="true"
                             />
                         </summary>
-                        <p class="mt-3 text-sm text-muted-foreground">{{ t(`faq.items.${item}.answer`) }}</p>
+                        <p class="mt-3 text-sm text-muted-foreground">{{ t(`faq.items.${item}.answer`, { credits: costs.pull_request_review }) }}</p>
                     </details>
                 </li>
             </ul>
