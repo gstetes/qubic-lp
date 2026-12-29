@@ -345,7 +345,8 @@
                         "Mantemos os dados da conta enquanto ela estiver ativa. Após a exclusão da conta, removemos os dados em até 30 dias. Cópias de segurança (backups) são apagadas em até 90 dias.",
                         "Dados de cobrança e registros fiscais são guardados por 5 anos, por obrigação legal.",
                         "Registros de acesso à aplicação são guardados por 6 meses, conforme o art. 15 do Marco Civil da Internet.",
-                        "Evidências de execução seguem o prazo de 30 dias da seção 4."
+                        "Evidências de execução seguem o prazo de 30 dias da seção 4.",
+                        "Os contadores diários de medição da landing (seção 3) são guardados por tempo indeterminado, pois são dados agregados, sem IP, user agent nem identificador."
                     ]
                 },
                 {
