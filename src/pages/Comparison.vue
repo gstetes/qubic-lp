@@ -25,12 +25,7 @@ const schema = page.example ? null : comparisonFaqSchema(page);
             <p class="mt-4 text-lg text-muted-foreground">{{ page.description }}</p>
             <p class="mt-3 text-sm text-muted-foreground">{{ t('comparison.readAt', { date: page.dataLeitura }) }}</p>
 
-            <section v-for="section in page.sections" :key="section.title" class="mt-10">
-                <h2 class="text-xl font-extrabold tracking-tight">{{ section.title }}</h2>
-                <p v-for="paragraph in section.paragraphs" :key="paragraph" class="mt-3 leading-relaxed text-muted-foreground">
-                    {{ paragraph }}
-                </p>
-            </section>
+            <div class="comparison-body mt-10" v-html="page.body" />
 
             <section v-if="page.faq.length" class="mt-10">
                 <h2 class="text-xl font-extrabold tracking-tight">{{ t('comparison.faq') }}</h2>
@@ -53,3 +48,52 @@ const schema = page.example ? null : comparisonFaqSchema(page);
         </article>
     </MarketingLayout>
 </template>
+
+<style>
+/* Estilo do HTML que vem do Markdown (v-html não recebe classes do template). */
+.comparison-body h2 {
+    @apply mt-10 text-xl font-extrabold tracking-tight first:mt-0;
+}
+
+.comparison-body h3 {
+    @apply mt-6 font-bold;
+}
+
+.comparison-body p,
+.comparison-body li {
+    @apply leading-relaxed text-muted-foreground;
+}
+
+.comparison-body p {
+    @apply mt-3;
+}
+
+.comparison-body ul {
+    @apply mt-3 list-disc space-y-2 pl-5;
+}
+
+.comparison-body a {
+    @apply underline;
+}
+
+.comparison-body blockquote {
+    @apply mt-6 rounded-xl border border-border bg-muted px-4 py-3 text-sm;
+}
+
+.comparison-body .table-wrap {
+    @apply mt-4 overflow-x-auto;
+}
+
+.comparison-body table {
+    @apply w-full border-collapse text-left text-sm;
+}
+
+.comparison-body th,
+.comparison-body td {
+    @apply border-b border-border px-3 py-2 align-top;
+}
+
+.comparison-body th {
+    @apply font-bold;
+}
+</style>

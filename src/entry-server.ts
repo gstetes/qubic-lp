@@ -4,6 +4,7 @@ import BlogArticle from './pages/BlogArticle.vue';
 import BlogIndex from './pages/BlogIndex.vue';
 import Comparison from './pages/Comparison.vue';
 import Landing from './pages/Landing.vue';
+import Pricing from './pages/Pricing.vue';
 import Privacy from './pages/Privacy.vue';
 import Terms from './pages/Terms.vue';
 
@@ -14,6 +15,7 @@ const pages = {
     terms: Terms,
     privacy: Privacy,
     comparison: Comparison,
+    pricing: Pricing,
     blogIndex: BlogIndex,
     article: BlogArticle,
 } as const;
