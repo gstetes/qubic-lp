@@ -1,4 +1,4 @@
-import { PLANS, TRIAL_CREDITS, type Plan, type PlanKey } from './pricing';
+import { ACTION_COSTS, PLANS, TRIAL_CREDITS, type Plan, type PlanKey } from './pricing';
 
 /** Perfis oficiais da marca. Só entram links de perfis que existem. */
 const SAME_AS = ['https://github.com/qubic-app', 'https://www.linkedin.com/company/qubic-qa'];
@@ -76,7 +76,10 @@ export function buildStructuredData(messages: StructuredDataMessages, siteUrl: s
             mainEntity: Object.values(messages.faq.items).map(({ question, answer }) => ({
                 '@type': 'Question',
                 name: question,
-                acceptedAnswer: { '@type': 'Answer', text: answer },
+                acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: answer.replaceAll('{credits}', String(ACTION_COSTS.pull_request_review)),
+                },
             })),
         },
     ];

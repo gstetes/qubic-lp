@@ -197,7 +197,7 @@
             },
             "cost": {
                 "question": "Quanto custa uma revisão de PR?",
-                "answer": "Cada revisão custa 20 créditos. Rodar de novo uma revisão também custa 20 créditos."
+                "answer": "Cada revisão custa {credits} créditos. Rodar de novo uma revisão também custa {credits} créditos."
             },
             "refund": {
                 "question": "Os créditos voltam se a IA falhar?",
