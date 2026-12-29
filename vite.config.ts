@@ -9,7 +9,7 @@ import { buildStructuredData, type StructuredDataMessages } from './src/data/str
 
 const SITE_URL_TOKEN = '__SITE_URL__';
 /** Páginas públicas listadas no sitemap. Cada uma tem o seu HTML (ver `build.rollupOptions.input`). */
-const PUBLIC_PATHS = ['/', '/termos', '/privacidade'];
+const PUBLIC_PATHS = ['/', '/precos', '/termos', '/privacidade'];
 const SITE_URL_ERROR =
     'VITE_SITE_URL inválida: informe só o domínio com http:// ou https://, sem caminho (ex.: https://www.exemplo.com.br).';
 
@@ -111,6 +111,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
                           main: fileURLToPath(new URL('./index.html', import.meta.url)),
                           terms: fileURLToPath(new URL('./termos/index.html', import.meta.url)),
                           privacy: fileURLToPath(new URL('./privacidade/index.html', import.meta.url)),
+                          pricing: fileURLToPath(new URL('./precos/index.html', import.meta.url)),
                           comparisonExample: fileURLToPath(new URL('./comparar/exemplo/index.html', import.meta.url)),
                       },
             },
