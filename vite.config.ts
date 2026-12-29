@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { marked } from 'marked';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { buildLlmsTxt, type LlmsMessages } from './src/data/llms';
 import { TRIAL_CREDITS } from './src/data/pricing';
 import { buildStructuredData, type StructuredDataMessages } from './src/data/structured-data';
 
@@ -12,6 +13,7 @@ const SITE_URL_TOKEN = '__SITE_URL__';
 /** Páginas públicas listadas no sitemap. Cada uma tem o seu HTML (ver `build.rollupOptions.input`). */
 const PUBLIC_PATHS = [
     '/',
+    '/precos',
     '/termos',
     '/privacidade',
     '/alternativas/coderabbit',
@@ -84,6 +86,11 @@ function seo(siteUrl: string | undefined): Plugin {
                 resolve(outDir, 'sitemap.xml'),
                 `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
             );
+
+            const messages: LlmsMessages = JSON.parse(
+                await readFile(fileURLToPath(new URL('./src/i18n/pt-BR.json', import.meta.url)), 'utf8'),
+            );
+            await writeFile(resolve(outDir, 'llms.txt'), buildLlmsTxt(messages, siteUrl));
         },
     };
 }
@@ -143,6 +150,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
                           main: fileURLToPath(new URL('./index.html', import.meta.url)),
                           terms: fileURLToPath(new URL('./termos/index.html', import.meta.url)),
                           privacy: fileURLToPath(new URL('./privacidade/index.html', import.meta.url)),
+                          pricing: fileURLToPath(new URL('./precos/index.html', import.meta.url)),
                           comparisonExample: fileURLToPath(new URL('./comparar/exemplo/index.html', import.meta.url)),
                           comparisonCoderabbit: fileURLToPath(new URL('./alternativas/coderabbit/index.html', import.meta.url)),
                           comparisonQaWolf: fileURLToPath(new URL('./alternativas/qa-wolf/index.html', import.meta.url)),

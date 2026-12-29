@@ -422,6 +422,10 @@
         },
         "payment": "Pagamento por Pix, boleto ou cartão, na fatura segura do Asaas."
     },
+    "llms": {
+        "summary": "O Qubic QA lê o código do seu produto, escreve os testes que faltam e revisa cada pull request no GitHub.",
+        "faq": "Perguntas frequentes"
+    },
     "comparison": {
         "example": "Página de exemplo: conteúdo fictício para validar o modelo.",
         "readAt": "Dados lidos em {date}.",

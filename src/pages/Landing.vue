@@ -232,7 +232,7 @@ const cardHoverClass =
             </div>
         </section>
 
-        <section class="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
+        <section id="faq" class="mx-auto max-w-3xl scroll-mt-16 px-4 pb-16 sm:px-6">
             <div v-reveal class="mx-auto mb-10 flex max-w-2xl flex-col gap-3 text-center">
                 <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{{ t('faq.heading') }}</h2>
                 <p class="text-lg text-muted-foreground">{{ t('faq.description') }}</p>
