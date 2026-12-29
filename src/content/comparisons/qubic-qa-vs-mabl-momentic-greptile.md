@@ -1,4 +1,4 @@
-**Resposta curta:** são ferramentas de tipos diferentes. O Greptile revisa o código da pull request; o mabl e o Momentic são plataformas de teste automatizado que o seu time opera; o Qubic QA, além de comentar o diff (até 5 achados), roda testes dentro da PR, no GitHub Actions do seu repositório, e cobra em reais. Se você quer a leitura de código mais completa, Greptile. Se tem um time de QA e quer uma plataforma completa, mabl ou Momentic. Se não tem QA e quer evidência de que a tela funciona a cada PR, o Qubic QA.
+**Resposta curta:** são ferramentas de tipos diferentes. O Greptile revisa o código da pull request; o mabl e o Momentic são plataformas de teste automatizado que o seu time opera; o Qubic QA, além de comentar o diff por padrão (até 5 achados), roda testes dentro da PR, no GitHub Actions do seu repositório, e cobra em reais. Se você quer a leitura de código mais completa, Greptile. Se tem um time de QA e quer uma plataforma completa, mabl ou Momentic. Se não tem QA e quer evidência de que a tela funciona a cada PR, o Qubic QA.
 
 > **Aviso de data.** Dados lidos nas páginas oficiais em 29 de dezembro de 2026; confira antes de decidir. Valores dos concorrentes em dólar, como publicados.
 
@@ -37,7 +37,7 @@ Aqui a comparação é entre categorias. O Greptile lê o código e comenta; o Q
 
 - **Escolha o Greptile se** o problema é a qualidade da revisão de código em PRs de vários repositórios.
 - **Escolha o Qubic QA se** o problema é descobrir se a tela ou o fluxo quebrou depois da mudança.
-- **O Qubic QA também lê o diff e comenta:** até 5 achados por PR (bugs, segurança, convenção), em comentários na linha e sem bloquear o merge. A leitura é mais enxuta que a de uma ferramenta dedicada, e o foco continua em rodar o fluxo. Não prometemos paridade com o Greptile; não há benchmark.
+- **Por padrão, o Qubic QA também lê o diff e comenta:** até 5 achados por PR (bugs, segurança, convenção), em comentários na linha e sem bloquear o merge. A leitura é mais enxuta que a de uma ferramenta dedicada, e o foco continua em rodar o fluxo. Não prometemos paridade com o Greptile; não há benchmark.
 
 ## Limites do Qubic QA
 
