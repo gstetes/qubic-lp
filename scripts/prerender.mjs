@@ -14,7 +14,12 @@ const pages = [
     { file: 'comparar/exemplo/index.html', name: 'comparison', props: { slug: 'exemplo' } },
 ];
 
-const { render } = await import(pathToFileURL(`${root}node_modules/.prerender/entry-server.js`).href);
+const { render, articleSlugs } = await import(pathToFileURL(`${root}node_modules/.prerender/entry-server.js`).href);
+
+pages.push({ file: 'blog/index.html', name: 'blogIndex' });
+for (const slug of articleSlugs) {
+    pages.push({ file: `blog/${slug}/index.html`, name: 'article', props: { slug } });
+}
 
 for (const { file, name, props } of pages) {
     const path = `${root}dist/${file}`;

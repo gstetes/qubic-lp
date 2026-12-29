@@ -2,7 +2,7 @@ import { ACTION_COSTS, PLANS, TRIAL_CREDITS, type Plan, type PlanKey } from './p
 
 /** Perfis oficiais da marca. Só entram links de perfis que existem. */
 const SAME_AS = ['https://github.com/qubic-app', 'https://www.linkedin.com/company/qubic-qa'];
-const BRAND = 'Qubic';
+export const BRAND = 'Qubic';
 const ALTERNATE_NAME = 'Qubic QA';
 
 export interface StructuredDataMessages {
