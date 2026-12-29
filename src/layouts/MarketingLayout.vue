@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { COMPARISON_PAGES } from '@/data/comparisons';
 import { APP_LINKS, APP_NAME, SECTIONS, SUPPORT_EMAIL } from '@/data/links';
 import { useTranslation } from '@/i18n';
 import { trackCta } from '@/lib/tracking';
@@ -9,6 +10,8 @@ const { t } = useTranslation();
 /** Fora da home, as âncoras do cabeçalho apontam para a home (ex.: "/#planos"). */
 const { homeHref = '' } = defineProps<{ homeHref?: string }>();
 const year = new Date().getFullYear();
+/** Comparativos públicos no rodapé. A página de exemplo fica fora. */
+const comparisonLinks = COMPARISON_PAGES.filter((page) => !page.example);
 
 const anchors = [
     { id: SECTIONS.features, label: 'nav.features' },
@@ -118,6 +121,7 @@ const ctaClass =
                 <nav :aria-label="t('footer.label')" class="flex flex-wrap gap-x-5 gap-y-2">
                     <a href="/termos" :class="linkClass" class="text-muted-foreground">{{ t('footer.terms') }}</a>
                     <a href="/privacidade" :class="linkClass" class="text-muted-foreground">{{ t('footer.privacy') }}</a>
+                    <a v-for="page in comparisonLinks" :key="page.path" :href="page.path" :class="linkClass" class="text-muted-foreground">{{ page.label }}</a>
                     <a :href="`mailto:${SUPPORT_EMAIL}`" :class="linkClass" class="text-muted-foreground">{{ SUPPORT_EMAIL }}</a>
                 </nav>
                 <p>{{ t('copyright', { year, appName: APP_NAME }) }}</p>
