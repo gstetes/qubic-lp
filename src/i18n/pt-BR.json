@@ -432,5 +432,13 @@
         "faq": "Perguntas frequentes",
         "sources": "Fontes"
     },
+    "blog": {
+        "heading": "Blog",
+        "intro": "Artigos do blog do Qubic.",
+        "empty": "Nenhum artigo publicado ainda.",
+        "example": "Página de exemplo: conteúdo fictício para validar o modelo do blog.",
+        "by": "Por {author}",
+        "back": "Voltar para o blog"
+    },
     "copyright": "© {year} {appName}"
 }

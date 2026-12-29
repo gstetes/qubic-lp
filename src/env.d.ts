@@ -13,3 +13,9 @@ interface ImportMetaEnv {
 interface ImportMeta {
     readonly env: ImportMetaEnv;
 }
+
+declare module 'virtual:blog' {
+    import type { BlogArticle } from '@/data/blog-types';
+
+    export const articles: BlogArticle[];
+}

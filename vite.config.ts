@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { marked } from 'marked';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { articleFiles, readArticles, writeBlogOutput } from './scripts/blog';
 import { buildLlmsTxt, type LlmsMessages } from './src/data/llms';
 import { TRIAL_CREDITS } from './src/data/pricing';
 import { buildStructuredData, type StructuredDataMessages } from './src/data/structured-data';
@@ -20,6 +21,8 @@ const PUBLIC_PATHS = [
     '/alternativas/qa-wolf',
     '/comparar/qubic-qa-vs-mabl-momentic-greptile',
 ];
+const BLOG_CONTENT_ID = 'virtual:blog';
+const RESOLVED_BLOG_CONTENT_ID = '\0virtual:blog';
 const SITE_URL_ERROR =
     'VITE_SITE_URL inválida: informe só o domínio com http:// ou https://, sem caminho (ex.: https://www.exemplo.com.br).';
 
@@ -73,14 +76,23 @@ function seo(siteUrl: string | undefined): Plugin {
                 .join('\n');
         },
         async closeBundle() {
-            if (!isBuild || !siteUrl) {
+            if (!isBuild) {
+                return;
+            }
+
+            // As páginas de artigo existem mesmo sem VITE_SITE_URL; só o RSS e o sitemap dependem dela.
+            const blogPaths = await writeBlogOutput(outDir, siteUrl);
+
+            if (!siteUrl) {
                 return;
             }
 
             const robots = await readFile(fileURLToPath(new URL('./public/robots.txt', import.meta.url)), 'utf8');
 
             await writeFile(resolve(outDir, 'robots.txt'), `${robots.trimEnd()}\nSitemap: ${siteUrl}/sitemap.xml\n`);
-            const urls = PUBLIC_PATHS.map((path) => `    <url><loc>${siteUrl}${path}</loc></url>`).join('\n');
+            const urls = [...PUBLIC_PATHS, ...blogPaths]
+                .map((path) => `    <url><loc>${siteUrl}${path}</loc></url>`)
+                .join('\n');
 
             await writeFile(
                 resolve(outDir, 'sitemap.xml'),
@@ -91,6 +103,38 @@ function seo(siteUrl: string | undefined): Plugin {
                 await readFile(fileURLToPath(new URL('./src/i18n/pt-BR.json', import.meta.url)), 'utf8'),
             );
             await writeFile(resolve(outDir, 'llms.txt'), buildLlmsTxt(messages, siteUrl));
+        },
+    };
+}
+
+/**
+* Módulo `virtual:blog`: os artigos já convertidos em HTML no build (ver scripts/blog.ts).
+ * No dev, `/blog/<slug>` usa o modelo de artigo, como no build.
+ */
+function blogContent(): Plugin {
+    return {
+        name: 'qubic-blog-content',
+        resolveId: (id) => (id === BLOG_CONTENT_ID ? RESOLVED_BLOG_CONTENT_ID : null),
+        load(id) {
+            if (id !== RESOLVED_BLOG_CONTENT_ID) {
+                return null;
+            }
+
+            for (const file of articleFiles()) {
+                this.addWatchFile(file);
+            }
+
+            return `export const articles = ${JSON.stringify(readArticles())};`;
+        },
+        configureServer(server) {
+            server.middlewares.use((req, _res, next) => {
+                const match = /^\/blog\/([a-z0-9-]+)\/?(\?.*)?$/.exec(req.url ?? '');
+                if (match && match[1] !== 'artigo') {
+                    req.url = `/blog/artigo/index.html${match[2] ?? ''}`;
+                }
+
+                next();
+            });
         },
     };
 }
@@ -121,7 +165,7 @@ const markdownHtml = (): Plugin => ({
 const readMessages = (): StructuredDataMessages =>
     JSON.parse(readFileSync(fileURLToPath(new URL('./src/i18n/pt-BR.json', import.meta.url)), 'utf-8'));
 
-// Site estático de página única: as seções são navegadas por âncoras.
+// Site estático: as seções da landing são navegadas por âncoras; blog e comparativos são páginas próprias.
 export default defineConfig(({ mode, isSsrBuild }) => {
     const siteUrl = parseSiteUrl(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? '');
     return {
@@ -129,6 +173,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
             vue(),
             markdownHtml(),
             seo(siteUrl),
+            blogContent(),
             // title e description ficam no HTML estático: o valor vem de pricing.ts, não é digitado à mão.
             {
                 name: 'qubic-trial-credits',
@@ -152,6 +197,8 @@ export default defineConfig(({ mode, isSsrBuild }) => {
                           privacy: fileURLToPath(new URL('./privacidade/index.html', import.meta.url)),
                           pricing: fileURLToPath(new URL('./precos/index.html', import.meta.url)),
                           comparisonExample: fileURLToPath(new URL('./comparar/exemplo/index.html', import.meta.url)),
+                          blog: fileURLToPath(new URL('./blog/index.html', import.meta.url)),
+                          blogArticle: fileURLToPath(new URL('./blog/artigo/index.html', import.meta.url)),
                           comparisonCoderabbit: fileURLToPath(new URL('./alternativas/coderabbit/index.html', import.meta.url)),
                           comparisonQaWolf: fileURLToPath(new URL('./alternativas/qa-wolf/index.html', import.meta.url)),
                           comparisonQubicQa: fileURLToPath(new URL('./comparar/qubic-qa-vs-mabl-momentic-greptile/index.html', import.meta.url)),
