@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { buildLlmsTxt, type LlmsMessages } from './src/data/llms';
 import { TRIAL_CREDITS } from './src/data/pricing';
 import { buildStructuredData, type StructuredDataMessages } from './src/data/structured-data';
 
@@ -76,6 +77,11 @@ function seo(siteUrl: string | undefined): Plugin {
                 resolve(outDir, 'sitemap.xml'),
                 `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
             );
+
+            const messages: LlmsMessages = JSON.parse(
+                await readFile(fileURLToPath(new URL('./src/i18n/pt-BR.json', import.meta.url)), 'utf8'),
+            );
+            await writeFile(resolve(outDir, 'llms.txt'), buildLlmsTxt(messages, siteUrl));
         },
     };
 }
