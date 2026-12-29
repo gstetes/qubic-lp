@@ -111,6 +111,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
                           main: fileURLToPath(new URL('./index.html', import.meta.url)),
                           terms: fileURLToPath(new URL('./termos/index.html', import.meta.url)),
                           privacy: fileURLToPath(new URL('./privacidade/index.html', import.meta.url)),
+                          comparisonExample: fileURLToPath(new URL('./comparar/exemplo/index.html', import.meta.url)),
                       },
             },
         },

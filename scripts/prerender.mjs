@@ -11,11 +11,12 @@ const pages = [
     { file: 'index.html', name: 'landing' },
     { file: 'termos/index.html', name: 'terms' },
     { file: 'privacidade/index.html', name: 'privacy' },
+    { file: 'comparar/exemplo/index.html', name: 'comparison', props: { slug: 'exemplo' } },
 ];
 
 const { render } = await import(pathToFileURL(`${root}node_modules/.prerender/entry-server.js`).href);
 
-for (const { file, name } of pages) {
+for (const { file, name, props } of pages) {
     const path = `${root}dist/${file}`;
     const template = await readFile(path, 'utf8');
 
@@ -23,7 +24,7 @@ for (const { file, name } of pages) {
         throw new Error(`Placeholder ${placeholder} não encontrado em dist/${file}.`);
     }
 
-    const html = await render(name);
+    const html = await render(name, props);
 
     // Função como substituto: evita que `$&`, `$1` etc. no HTML sejam interpretados como padrões.
     await writeFile(path, template.replace(placeholder, () => `<div id="app">${html}</div>`));
