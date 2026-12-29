@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { TRIAL_CREDITS } from './src/data/pricing';
+import { buildStructuredData } from './src/data/structured-data';
 
 const SITE_URL_TOKEN = '__SITE_URL__';
 /** Páginas públicas listadas no sitemap. Cada uma tem o seu HTML (ver `build.rollupOptions.input`). */
@@ -81,20 +82,11 @@ function seo(siteUrl: string | undefined): Plugin {
 
 const messages = JSON.parse(readFileSync(fileURLToPath(new URL('./src/i18n/pt-BR.json', import.meta.url)), 'utf-8'));
 
-/** JSON-LD FAQPage gerado das mesmas perguntas da seção, para o HTML estático e a seção nunca divergirem. */
-const faqSchema = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: Object.values<{ question: string; answer: string }>(messages.faq.items).map(({ question, answer }) => ({
-        '@type': 'Question',
-        name: question,
-        acceptedAnswer: { '@type': 'Answer', text: answer },
-    })),
-}).replaceAll('<', '\\u003c');
-
 // Site estático de página única: as seções são navegadas por âncoras.
 export default defineConfig(({ mode, isSsrBuild }) => {
     const siteUrl = parseSiteUrl(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? '');
+    // JSON-LD gerado de pricing.ts e pt-BR.json: o HTML estático e a página usam as mesmas fontes.
+    const structuredData = buildStructuredData(messages, siteUrl);
 
     return {
         plugins: [
@@ -106,8 +98,8 @@ export default defineConfig(({ mode, isSsrBuild }) => {
                 transformIndexHtml: (html) => html.replaceAll('__TRIAL_CREDITS__', String(TRIAL_CREDITS)),
             },
             {
-                name: 'qubic-faq-schema',
-                transformIndexHtml: (html) => html.replace('__FAQ_SCHEMA__', () => faqSchema),
+                name: 'qubic-structured-data',
+                transformIndexHtml: (html) => html.replace('__STRUCTURED_DATA__', () => structuredData),
             },
         ],
         build: {
